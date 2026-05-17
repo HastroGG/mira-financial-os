@@ -1767,13 +1767,15 @@
         function toggleChat() {
             const chatPanel = document.getElementById('chat-panel');
             const chatOverlay = document.getElementById('chat-overlay');
+            // Butonu class (sınıf) ismiyle seçiyoruz
+            const chatToggleBtn = document.querySelector('.chat-toggle-btn');
 
             if (!chatPanel) return;
 
-            // Paneli açıp kapatır (CSS'teki .open sınıfı paneli ekrana kaydırır)
+            // Paneli açıp kapatır
             const isOpen = chatPanel.classList.toggle('open');
 
-            // Eğer arka plan karartması varsa onu da aç/kapat
+            // Arka plan karartmasını aç/kapat
             if (chatOverlay) {
                 if (isOpen) {
                     chatOverlay.classList.add('active');
@@ -1782,7 +1784,18 @@
                 }
             }
 
-            // Panel açıldığında otomatik olarak en son mesaja (en alta) kaydır
+            // --- BUTONU GİZLEME / GÖSTERME KISMI ---
+            if (chatToggleBtn) {
+                if (isOpen) {
+                    // Panel açıldıysa butona gizleme sınıfını ekle
+                    chatToggleBtn.classList.add('icon-hidden');
+                } else {
+                    // Panel kapandıysa gizleme sınıfını kaldır (buton geri gelsin)
+                    chatToggleBtn.classList.remove('icon-hidden');
+                }
+            }
+
+            // Panel açıldığında otomatik olarak en alta kaydır
             if (isOpen) {
                 setTimeout(scrollToBottom, 50);
             }
