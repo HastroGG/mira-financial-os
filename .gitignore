@@ -9,3 +9,4 @@
 *.iml
 .vscode/
 users.json
+.env
