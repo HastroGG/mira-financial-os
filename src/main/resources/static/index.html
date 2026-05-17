@@ -1756,23 +1756,27 @@
         }
 
         function toggleChat() {
-    const container = document.getElementById('chat-container');
-    const chatToggleBtn = document.getElementById('chat-toggle'); // Senin kodundaki sohbet balonu butonu
-    
-    if (container.style.display === 'none' || !container.style.display) {
-        container.style.display = 'flex';
-        if (chatToggleBtn) {
-            chatToggleBtn.style.display = 'none';
+            const container = document.getElementById('chat-container');
+            const chatToggleBtn = document.getElementById('chat-toggle');
+
+            // Eğer sohbet paneli gizliyse veya hiç stil atanmadıysa aç
+            if (!container.style.display || container.style.display === 'none') {
+                container.style.display = 'flex'; // Paneli görünür yap
+
+                if (chatToggleBtn) {
+                    chatToggleBtn.style.display = 'none'; // 🌟 Sohbet ikonunu gizle
+                }
+
+                setTimeout(scrollToBottom, 50); // Mesajları alta kaydır
+            } else {
+                // Eğer sohbet paneli zaten açıksa kapat
+                container.style.display = 'none'; // Paneli gizle
+
+                if (chatToggleBtn) {
+                    chatToggleBtn.style.display = 'flex'; // 🌟 Sohbet ikonunu geri getir
+                }
+            }
         }
-        
-        setTimeout(scrollToBottom, 50);
-    } else {
-        container.style.display = 'none';
-        if (chatToggleBtn) {
-            chatToggleBtn.style.display = 'flex';
-        }
-    }
-}
 
         function scrollToBottom() {
             const chatBox = document.getElementById('chat-box');
