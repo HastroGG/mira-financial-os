@@ -940,6 +940,14 @@
             background: var(--accent);
             box-shadow: 0 0 10px var(--accent);
         }
+
+        .chat-visible {
+            display: flex !important;
+        }
+
+        .icon-hidden {
+            display: none !important;
+        }
     </style>
 </head>
 
@@ -1760,26 +1768,26 @@
             const container = document.getElementById('chat-container');
             const chatToggleBtn = document.getElementById('chat-toggle');
 
-            // Eğer chat-container bulunamadıysa fonksiyonu hemen durdur, çökmesin
             if (!container) return;
 
-            // Eğer sohbet paneli gizliyse veya hiç stil atanmadıysa aç
-            if (!container.style.display || container.style.display === 'none') {
-                container.style.display = 'flex';
+            // Sınıfın var olup olmadığını kontrol ediyoruz
+            const isOpen = container.classList.contains('chat-visible');
 
-                // 🌟 Güvenlik Kontrolü: chatToggleBtn varsa ve null değilse gizle
-                if (chatToggleBtn && chatToggleBtn.style) {
-                    chatToggleBtn.style.display = 'none';
+            if (!isOpen) {
+                // --- SOHBET PENCERESİNİ AÇ ---
+                container.classList.add('chat-visible');
+
+                if (chatToggleBtn) {
+                    chatToggleBtn.classList.add('icon-hidden');
                 }
 
                 setTimeout(scrollToBottom, 50);
             } else {
-                // Eğer sohbet paneli zaten açıksa kapat
-                container.style.display = 'none';
+                // --- SOHBET PENCERESİNİ KAPAT ---
+                container.classList.remove('chat-visible');
 
-                // 🌟 Güvenlik Kontrolü: chatToggleBtn varsa ve null değilse geri getir
-                if (chatToggleBtn && chatToggleBtn.style) {
-                    chatToggleBtn.style.display = 'flex';
+                if (chatToggleBtn) {
+                    chatToggleBtn.classList.remove('icon-hidden');
                 }
             }
         }
