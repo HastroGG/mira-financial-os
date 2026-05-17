@@ -157,7 +157,11 @@ public class MiraController {
             }
 
             JSONObject userData = allData.getJSONObject(username);
-
+            JSONObject sanitizedUserData = new JSONObject(userData.toString());
+            sanitizedUserData.remove("password"); 
+            sanitizedUserData.remove("apiKey");   
+            sanitizedUserData.remove("myApiKey");
+            
             String systemPrompt = "Sen MIRA, minimalist bir finansal asistansın.\n"
                     + "1. GIDER/GELIR: ACTION_JSON:[{\"amount\": MIKTAR, \"category\": \"KATEGORI\", \"type\": \"GIDER veya GELIR\"}]\n"
                     + "2. HEDEF EKLE/GÜNCELLE: GOAL_JSON:[{\"name\": \"HEDEF_ADI\", \"amount\": MIKTAR}]\n"
