@@ -1,0 +1,11 @@
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/resources/architecture
+/build/
+.swp
+*~
+.DS_Store
+.idea/
+*.iml
+.vscode/
+users.json
