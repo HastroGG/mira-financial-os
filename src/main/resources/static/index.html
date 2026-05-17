@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="tr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MIRA | Finans Ajanınız</title>
     <link rel="icon" type="image/jpg" href="m1.jpg">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -38,7 +39,8 @@
             --border-color: rgba(0, 0, 0, 0.1);
             --text-main: #0f172a;
             --text-muted: #475569;
-            --accent: #059669; /* Açık temada biraz daha koyu yeşil */
+            --accent: #059669;
+            /* Açık temada biraz daha koyu yeşil */
             --accent-hover: #047857;
             --danger: #dc2626;
             --info: #2563eb;
@@ -95,8 +97,12 @@
             transition: background 0.3s, color 0.3s;
         }
 
-        .panel, .auth-box, .chat-container, .goal-card {
-            background: rgba(30, 41, 59, 0.4) !important; /* Hafif şeffaf lacivert */
+        .panel,
+        .auth-box,
+        .chat-container,
+        .goal-card {
+            background: rgba(30, 41, 59, 0.4) !important;
+            /* Hafif şeffaf lacivert */
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -104,15 +110,18 @@
             border-radius: 16px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        
 
-        .goal-card:hover, .tx-item:hover {
+
+        .goal-card:hover,
+        .tx-item:hover {
             transform: translateY(-4px);
             box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .message, .goal-card, .tx-item {
+        .message,
+        .goal-card,
+        .tx-item {
             animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
@@ -127,9 +136,12 @@
             border-radius: 12px;
             padding: 15px;
         }
+
         #chat-box {
-            flex: 1; /* Panelin geri kalan tüm boşluğunu doldurur */
-            overflow-y: auto; /* İçerik taşarsa kaydırma çubuğu çıkarır */
+            flex: 1;
+            /* Panelin geri kalan tüm boşluğunu doldurur */
+            overflow-y: auto;
+            /* İçerik taşarsa kaydırma çubuğu çıkarır */
             padding: 20px;
             display: flex;
             flex-direction: column;
@@ -143,6 +155,7 @@
         #chat-box::-webkit-scrollbar {
             width: 6px;
         }
+
         #chat-box::-webkit-scrollbar-thumb {
             background: var(--accent);
             border-radius: 10px;
@@ -154,25 +167,29 @@
             top: 0;
             height: 100vh;
             width: 400px;
-            background: #0f172a; /* Panel rengini sabitleyelim */
+            background: #0f172a;
+            /* Panel rengini sabitleyelim */
             z-index: 2000;
             transform: translateX(-100%);
             transition: transform 0.3s ease;
             display: flex;
-            flex-direction: column; /* İçindekileri (header, box, input) alt alta dizer */
+            flex-direction: column;
+            /* İçindekileri (header, box, input) alt alta dizer */
             border-right: 1px solid var(--border-color);
         }
 
         #chat-panel.open {
-            transform: translateX(0); /* Açıldığında ekrana girer */
+            transform: translateX(0);
+            /* Açıldığında ekrana girer */
         }
+
         .chat-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.4);
+            background: rgba(0, 0, 0, 0.4);
             z-index: 1999;
             display: none;
         }
@@ -198,12 +215,14 @@
             height: 26px;
             border-radius: 50%;
             cursor: pointer;
-            opacity: 0; /* Normalde gizli */
+            opacity: 0;
+            /* Normalde gizli */
             transition: 0.2s;
         }
 
         .delete-goal-btn {
-            opacity: 1; /* Üzerine gelince göster */
+            opacity: 1;
+            /* Üzerine gelince göster */
         }
 
         .delete-goal-btn:hover {
@@ -245,7 +264,7 @@
             border-radius: 18px;
             padding: 12px 16px;
             line-height: 1.5;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
         .user-msg {
@@ -262,7 +281,8 @@
         }
 
         .goal-card {
-            position: relative; /* Butonun kart içinde konumlanması için şart */
+            position: relative;
+            /* Butonun kart içinde konumlanması için şart */
         }
 
         .delete-goal-btn {
@@ -280,11 +300,13 @@
             align-items: center;
             justify-content: center;
             transition: all 0.2s ease;
-            opacity: 0; /* Normalde gizli */
+            opacity: 0;
+            /* Normalde gizli */
         }
 
         .delete-goal-btn {
-            opacity: 1; /* Kartın üstüne gelince görünsün */
+            opacity: 1;
+            /* Kartın üstüne gelince görünsün */
         }
 
         .delete-goal-btn:hover {
@@ -296,7 +318,7 @@
         .chat-input-area {
             padding: 20px;
             border-top: 1px solid var(--border-color);
-            background: rgba(0,0,0,0.2);
+            background: rgba(0, 0, 0, 0.2);
         }
 
         .goal-card::before {
@@ -339,7 +361,7 @@
         }
 
         .progress-container {
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
             height: 8px;
             border-radius: 4px;
             margin-top: 15px;
@@ -349,7 +371,8 @@
             background: linear-gradient(90deg, var(--accent), #34d399);
             height: 100%;
             border-radius: 4px;
-            width: 0%; /* JS ile güncellenecek */
+            width: 0%;
+            /* JS ile güncellenecek */
         }
 
 
@@ -360,6 +383,7 @@
                 opacity: 0;
                 transform: translateY(15px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -421,12 +445,12 @@
         /* Üzerine gelince büyüme ve parlama efekti */
         .market-row td {
             padding: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             transition: all 0.2s;
         }
 
         .market-row:hover {
-            background: rgba(255,255,255,0.02);
+            background: rgba(255, 255, 255, 0.02);
             transform: translateX(5px);
         }
 
@@ -513,6 +537,7 @@
             font-size: 1.4rem;
             letter-spacing: 1px;
         }
+
         .brand-subtitle {
             font-size: 0.7rem;
             color: var(--accent);
@@ -532,14 +557,18 @@
             letter-spacing: 0.5px;
             font-weight: 600;
         }
+
         button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 0 15px var(--accent-hover); /* Butonun etrafında neon yeşil ışık */
+            box-shadow: 0 0 15px var(--accent-hover);
+            /* Butonun etrafında neon yeşil ışık */
         }
 
-        button.danger:hover, .delete-btn:hover {
+        button.danger:hover,
+        .delete-btn:hover {
             box-shadow: 0 0 15px var(--danger);
         }
+
         .tab-btn {
             background: none;
             border: none;
@@ -566,9 +595,11 @@
         .tab-btn:hover {
             color: var(--text-main);
         }
+
         .tab-btn.active {
             color: var(--accent);
         }
+
         .tab-btn.active::after {
             width: 80%;
         }
@@ -631,7 +662,8 @@
 
         /* --- CONTENT & CARDS --- */
         .content {
-            display: none; /* Varsayılan gizli */
+            display: none;
+            /* Varsayılan gizli */
             width: 100%;
             height: 100%;
             padding: 30px;
@@ -639,7 +671,8 @@
         }
 
         .content.active {
-            display: block; /* Sadece active olan görünür */
+            display: block;
+            /* Sadece active olan görünür */
         }
 
         .grid {
@@ -665,7 +698,8 @@
             border-color: var(--accent);
         }
 
-        .card h3, .card h4 {
+        .card h3,
+        .card h4 {
             margin: 0 0 15px 0;
             color: var(--text-muted);
             font-weight: 600;
@@ -682,10 +716,12 @@
             color: var(--accent) !important;
             font-weight: 600;
         }
+
         .type-gider {
             color: var(--danger) !important;
             font-weight: 600;
         }
+
         .type-net {
             color: var(--info) !important;
             font-weight: 600;
@@ -711,7 +747,8 @@
             border-collapse: collapse;
         }
 
-        .mira-table th, .mira-table td {
+        .mira-table th,
+        .mira-table td {
             padding: 15px;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
@@ -730,12 +767,15 @@
         .mira-table th:hover {
             color: var(--text-main);
         }
+
         .mira-table td {
             font-size: 0.95rem;
         }
+
         .mira-table tr:last-child td {
             border-bottom: none;
         }
+
         .mira-table tr:hover td {
             background: var(--table-hover);
         }
@@ -806,7 +846,7 @@
 
         .chat-header {
             padding: 15px 20px;
-            background: rgba(0,0,0,0.1);
+            background: rgba(0, 0, 0, 0.1);
             border-bottom: 1px solid var(--border-color);
             display: flex;
             justify-content: space-between;
@@ -852,7 +892,7 @@
         .chat-input-area {
             padding: 15px;
             border-top: 1px solid var(--border-color);
-            background: rgba(0,0,0,0.05);
+            background: rgba(0, 0, 0, 0.05);
         }
 
         .chat-input-area input {
@@ -870,9 +910,11 @@
             align-items: center;
             margin-bottom: 25px;
         }
+
         .header-actions h2 {
             margin: 0;
         }
+
         .action-group {
             display: flex;
             gap: 10px;
@@ -883,557 +925,569 @@
             width: 6px;
             height: 6px;
         }
+
         ::-webkit-scrollbar-track {
             background: var(--bg-color);
         }
+
         ::-webkit-scrollbar-thumb {
             background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             transition: all 0.3s ease;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: var(--accent);
             box-shadow: 0 0 10px var(--accent);
         }
-
     </style>
 </head>
+
 <body>
-<div id="auth-screen" class="auth-overlay">
-    <div class="card auth-card">
-        <h2 style="color: var(--accent); margin-bottom: 20px;">MIRA OS Giriş</h2>
-        <input type="text" id="auth-user" class="form-control" placeholder="Kullanıcı Adı" style="width: 100%; margin-bottom: 15px;">
-            <input type="password" id="auth-pass" class="form-control" placeholder="Şifre" style="width: 100%; margin-bottom: 25px;">
+    <div id="auth-screen" class="auth-overlay">
+        <div class="card auth-card">
+            <h2 style="color: var(--accent); margin-bottom: 20px;">MIRA OS Giriş</h2>
+            <input type="text" id="auth-user" class="form-control" placeholder="Kullanıcı Adı"
+                style="width: 100%; margin-bottom: 15px;">
+            <input type="password" id="auth-pass" class="form-control" placeholder="Şifre"
+                style="width: 100%; margin-bottom: 25px;">
 
-                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
-                    <button class="btn-primary" style="flex: 1; padding: 12px;" onclick="handleLogin()">Giriş Yap</button>
-                    <button class="btn-toggle" style="flex: 1; padding: 12px;" onclick="handleRegister()">Kayıt Ol</button>
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <button class="btn-primary" style="flex: 1; padding: 12px;" onclick="handleLogin()">Giriş Yap</button>
+                <button class="btn-toggle" style="flex: 1; padding: 12px;" onclick="handleRegister()">Kayıt Ol</button>
+            </div>
+            <p id="auth-error" style="color: var(--danger); font-size: 0.85rem; margin: 0;"></p>
+        </div>
+    </div>
+    <button class="chat-toggle-btn" onclick="toggleChat()">💬</button>
+
+    <div id="chat-overlay" class="chat-overlay" onclick="toggleChat()"></div>
+
+    <div id="chat-panel">
+        <div
+            style="padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin:0; color: var(--accent);">MIRA</h3>
+            <button onclick="toggleChat()"
+                style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;">✕</button>
+
+        </div>
+
+        <div id="chat-box">
+            <div class="message ai-msg">Selam! Finansal verilerini analiz etmeye hazırım. Nereden başlayalım?</div>
+        </div>
+
+        <div class="chat-input-area">
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="chat-input" placeholder="MIRA'ya sor..."
+                    style="flex:1; background: rgba(255,255,255,0.05); border:1px solid var(--border-color); border-radius:8px; padding:12px; color:white;">
+                <button onclick="sendMessage()"
+                    style="background:var(--accent); border:none; border-radius:8px; padding:0 15px; cursor:pointer;">➔</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+
+        <div class="nav">
+            <div class="brand">
+                <div class="brand-img-wrapper">
+                    <img src="m1.jpg" alt="MIRA Logo" class="brand-img">
+                    <div class="brand-dot"></div>
                 </div>
-                <p id="auth-error" style="color: var(--danger); font-size: 0.85rem; margin: 0;"></p>
+                <div class="brand-text">
+                    <span class="brand-title">MIRA</span>
+                    <span class="brand-subtitle">Mali ve Idari Raporlama Ajanı</span>
                 </div>
+            </div>
+
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('terminal')">TERMINAL</button>
+                <button class="tab-btn" onclick="switchTab('transactions')">İŞLEMLER</button>
+                <button class="tab-btn" onclick="switchTab('markets')">PİYASA</button>
+                <button class="tab-btn" onclick="switchTab('goals')">HEDEFLER</button>
+
+                <button class="btn-icon" onclick="toggleTheme()" id="theme-btn" style="margin-left: 15px;"
+                    title="Temayı Değiştir">
+                    🌙
+                </button>
+
+                <div id="current-user-badge" class="user-badge" style="display: none;">
+                    <span id="display-username"></span>
+                    <button onclick="logout()"
+                        style="background:none; border:none; color:var(--danger); cursor:pointer; font-weight:bold;">Çıkış</button>
                 </div>
-                <button class="chat-toggle-btn" onclick="toggleChat()">💬</button>
+            </div>
+        </div>
 
-                <div id="chat-overlay" class="chat-overlay" onclick="toggleChat()"></div>
 
-                <div id="chat-panel">
-                    <div style="padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-                        <h3 style="margin:0; color: var(--accent);">MIRA</h3>
-                        <button onclick="toggleChat()" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;">✕</button>
 
-                    </div>
+        <div id="goals" class="content">
+            <div class="header-actions">
+                <h2>Finansal Hedefler</h2>
+                <button class="btn-primary" onclick="openGoalModal()">+ Yeni Hedef Ekle</button>
+            </div>
+            <div id="goals-container" class="goals-grid">
+            </div>
+        </div>
 
-                    <div id="chat-box">
-                        <div class="message ai-msg">Selam! Finansal verilerini analiz etmeye hazırım. Nereden başlayalım?</div>
-                    </div>
-
-                    <div class="chat-input-area">
-                        <div style="display: flex; gap: 10px;">
-                            <input type="text" id="chat-input" placeholder="MIRA'ya sor..." 
-                                   style="flex:1; background: rgba(255,255,255,0.05); border:1px solid var(--border-color); border-radius:8px; padding:12px; color:white;">
-                                <button onclick="sendMessage()" style="background:var(--accent); border:none; border-radius:8px; padding:0 15px; cursor:pointer;">➔</button>
-                        </div>
-                    </div>
+        <div id="terminal" class="content active">
+            <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                <div class="card" style="flex: 1; padding: 20px; text-align: center;">
+                    <h3 style="color: var(--text-muted); margin: 0 0 10px 0; font-size: 0.8rem;">TOPLAM GELİR</h3>
+                    <h2 id="income-sum" style="color: var(--accent); margin: 0;">0 ₺</h2>
                 </div>
-
-                <div class="main">
-
-                    <div class="nav">
-                        <div class="brand">
-                            <div class="brand-img-wrapper">
-                                <img src="m1.jpg" alt="MIRA Logo" class="brand-img">
-                                    <div class="brand-dot"></div>
-                            </div>
-                            <div class="brand-text">
-                                <span class="brand-title">MIRA</span>
-                                <span class="brand-subtitle">Mali ve Idari Raporlama Ajanı</span>
-                            </div>
-                        </div>
-
-                        <div class="nav-tabs">
-                            <button class="tab-btn active" onclick="switchTab('terminal')">TERMINAL</button>
-                            <button class="tab-btn" onclick="switchTab('transactions')">İŞLEMLER</button>
-                            <button class="tab-btn" onclick="switchTab('markets')">PİYASA</button>
-                            <button class="tab-btn" onclick="switchTab('goals')">HEDEFLER</button>
-
-                            <button class="btn-icon" onclick="toggleTheme()" id="theme-btn" style="margin-left: 15px;" title="Temayı Değiştir">
-                                🌙
-                            </button>
-
-                            <div id="current-user-badge" class="user-badge" style="display: none;">
-                                <span id="display-username"></span>
-                                <button onclick="logout()" style="background:none; border:none; color:var(--danger); cursor:pointer; font-weight:bold;">Çıkış</button>
-                            </div>
-                        </div>
-                    </div>
-
-
-
-                    <div id="goals" class="content"> <div class="header-actions">
-                            <h2>Finansal Hedefler</h2>
-                            <button class="btn-primary" onclick="openGoalModal()">+ Yeni Hedef Ekle</button>
-                        </div>
-                        <div id="goals-container" class="goals-grid">
-                        </div>
-                    </div>
-
-                    <div id="terminal" class="content active">
-                        <div style="display: flex; gap: 20px; margin-bottom: 20px;">
-                            <div class="card" style="flex: 1; padding: 20px; text-align: center;">
-                                <h3 style="color: var(--text-muted); margin: 0 0 10px 0; font-size: 0.8rem;">TOPLAM GELİR</h3>
-                                <h2 id="income-sum" style="color: var(--accent); margin: 0;">0 ₺</h2>
-                            </div>
-                            <div class="card" style="flex: 1; padding: 20px; text-align: center;">
-                                <h3 style="color: var(--text-muted); margin: 0 0 10px 0; font-size: 0.8rem;">TOPLAM GİDER</h3>
-                                <h2 id="expense-sum" style="color: var(--danger); margin: 0;">0 ₺</h2>
-                            </div>
-                            <div class="card" style="flex: 1; padding: 20px; text-align: center;">
-                                <h3 style="color: var(--text-muted); margin: 0 0 10px 0; font-size: 0.8rem;">NET BAKİYE</h3>
-                                <h2 id="net-balance" style="margin: 0;">0 ₺</h2>
-                            </div>
-                        </div>
-
-                        <div class="card" style="padding: 20px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                                <h3 style="margin: 0;">Dağılım Analizi</h3>
-                                <button id="chartToggleBtn" class="btn-toggle" onclick="toggleChartType()">GELİR DAĞILIMI</button>
-                            </div>
-                            <div style="height: 300px; display: flex; justify-content: center;">
-                                <canvas id="distributionChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id ='markets' class="content">
-                        <div class="panel-header">
-                            <h3><i class="fas fa-chart-line"></i> Güncel Piyasa Verileri</h3>
-                        </div>
-                        <table class="market-table">
-                            <thead>
-                                <tr>
-                                    <th>Varlık</th>
-                                    <th>Alış</th>
-                                    <th>Satış</th>
-                                    <th>Değişim</th>
-                                </tr>
-                            </thead>
-                            <tbody id="market-body">
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div id="transactions" class="content">
-                        <div class="header-actions">
-                            <h2>İşlem Geçmişi</h2>
-                            <div class="action-group">
-                                <select id="date-filter" class="form-control" onchange="loadTransactions()">
-                                    <option value="all">Tüm Zamanlar</option>
-                                    <option value="today">Bugün</option>
-                                    <option value="month">Bu Ay</option>
-                                    <option value="year">Bu Yıl</option>
-                                </select>
-                                <button onclick="exportData()" class="btn-sm">Dışa Aktar</button>
-                                <button onclick="document.getElementById('import-input').click()" class="btn-sm btn-primary">İçe Aktar</button>
-                                <input type="file" id="import-input" style="display: none;" onchange="importData(this)">
-                            </div>
-                        </div>
-
-                        <div class="card" style="padding: 0; overflow: hidden;">
-                            <table class="mira-table">
-                                <thead>
-                                    <tr>
-                                        <th onclick="handleSort('date')">Tarih ↕</th>
-                                        <th onclick="handleSort('category')">Kategori ↕</th>
-                                        <th onclick="handleSort('type')">İşlem Tipi ↕</th>
-                                        <th onclick="handleSort('amount')" style="text-align: right;">Miktar ↕</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tx-body">
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-
-
+                <div class="card" style="flex: 1; padding: 20px; text-align: center;">
+                    <h3 style="color: var(--text-muted); margin: 0 0 10px 0; font-size: 0.8rem;">TOPLAM GİDER</h3>
+                    <h2 id="expense-sum" style="color: var(--danger); margin: 0;">0 ₺</h2>
                 </div>
+                <div class="card" style="flex: 1; padding: 20px; text-align: center;">
+                    <h3 style="color: var(--text-muted); margin: 0 0 10px 0; font-size: 0.8rem;">NET BAKİYE</h3>
+                    <h2 id="net-balance" style="margin: 0;">0 ₺</h2>
+                </div>
+            </div>
 
-                <script>
-                    // --- STATE VARIABLES ---
-                    let myChart = null;
-                    let currentChartType = 'GELİR';
-                    let currentChartMode = 'GIDER';
-                    let currentSort = {column: null, direction: 'default'};
-                    let currentUser = localStorage.getItem('miraUser');
-                    let originalData = [];
-                    let distributionChart = null;
+            <div class="card" style="padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0;">Dağılım Analizi</h3>
+                    <button id="chartToggleBtn" class="btn-toggle" onclick="toggleChartType()">GELİR DAĞILIMI</button>
+                </div>
+                <div style="height: 300px; display: flex; justify-content: center;">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+        </div>
 
-                    async function apiFetch(url, options = {}) {
-                        if (!currentUser && !url.includes('/auth/') && !url.includes('/markets')) {
-                            document.getElementById('auth-screen').style.display = 'flex';
-                            throw new Error("Oturumunuz açık değil.");
-                        }
+        <div id='markets' class="content">
+            <div class="panel-header">
+                <h3><i class="fas fa-chart-line"></i> Güncel Piyasa Verileri</h3>
+            </div>
+            <table class="market-table">
+                <thead>
+                    <tr>
+                        <th>Varlık</th>
+                        <th>Alış</th>
+                        <th>Satış</th>
+                        <th>Değişim</th>
+                    </tr>
+                </thead>
+                <tbody id="market-body">
+                </tbody>
+            </table>
+        </div>
 
-                        if (!options.headers)
-                            options.headers = {};
-                        if (currentUser)
-                            options.headers['Mira-User'] = currentUser;
+        <div id="transactions" class="content">
+            <div class="header-actions">
+                <h2>İşlem Geçmişi</h2>
+                <div class="action-group">
+                    <select id="date-filter" class="form-control" onchange="loadTransactions()">
+                        <option value="all">Tüm Zamanlar</option>
+                        <option value="today">Bugün</option>
+                        <option value="month">Bu Ay</option>
+                        <option value="year">Bu Yıl</option>
+                    </select>
+                    <button onclick="exportData()" class="btn-sm">Dışa Aktar</button>
+                    <button onclick="document.getElementById('import-input').click()" class="btn-sm btn-primary">İçe
+                        Aktar</button>
+                    <input type="file" id="import-input" style="display: none;" onchange="importData(this)">
+                </div>
+            </div>
 
-                        const res = await fetch(url, options);
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <table class="mira-table">
+                    <thead>
+                        <tr>
+                            <th onclick="handleSort('date')">Tarih ↕</th>
+                            <th onclick="handleSort('category')">Kategori ↕</th>
+                            <th onclick="handleSort('type')">İşlem Tipi ↕</th>
+                            <th onclick="handleSort('amount')" style="text-align: right;">Miktar ↕</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tx-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-                        if (res.status === 401) {
-                            logout(); // Oturum patladıysa çıkış yaptır
-                            throw new Error("Oturum süreniz doldu. Lütfen tekrar giriş yapın.");
-                        }
 
-                        // Eğer yanıt başarılı değilse (400, 500 vb.), backend'in döndüğü ham metni hata olarak fırlat
-                        if (!res.ok) {
-                            const errorText = await res.text();
-                            throw new Error(errorText || `Sunucu hatası kodu: ${res.status}`);
-                        }
 
-                        return res;
-                    }
+    </div>
 
-                    async function handleLogin() {
-                        const u = document.getElementById('auth-user').value.trim();
-                        const p = document.getElementById('auth-pass').value.trim();
-                        if (!u || !p)
-                            return showAuthError("Bilgileri eksiksiz girin.");
+    <script>
+        // --- STATE VARIABLES ---
+        let myChart = null;
+        let currentChartType = 'GELİR';
+        let currentChartMode = 'GIDER';
+        let currentSort = { column: null, direction: 'default' };
+        let currentUser = localStorage.getItem('miraUser');
+        let originalData = [];
+        let distributionChart = null;
 
-                        try {
-                            const res = await apiFetch('/api/mira/auth/login', {
-                                method: 'POST',
-                                headers: {'Content-Type': 'application/json'},
-                                body: JSON.stringify({username: u, password: p})
-                            });
+        async function apiFetch(url, options = {}) {
+            if (!currentUser && !url.includes('/auth/') && !url.includes('/markets')) {
+                document.getElementById('auth-screen').style.display = 'flex';
+                throw new Error("Oturumunuz açık değil.");
+            }
 
-                            if (res.ok) {
-                                completeLogin(u);
-                            } else {
-                                showAuthError(await res.text());
+            if (!options.headers)
+                options.headers = {};
+            if (currentUser)
+                options.headers['Mira-User'] = currentUser;
+
+            const res = await fetch(url, options);
+
+            if (res.status === 401) {
+                logout(); // Oturum patladıysa çıkış yaptır
+                throw new Error("Oturum süreniz doldu. Lütfen tekrar giriş yapın.");
+            }
+
+            // Eğer yanıt başarılı değilse (400, 500 vb.), backend'in döndüğü ham metni hata olarak fırlat
+            if (!res.ok) {
+                const errorText = await res.text();
+                throw new Error(errorText || `Sunucu hatası kodu: ${res.status}`);
+            }
+
+            return res;
+        }
+
+        async function handleLogin() {
+            const u = document.getElementById('auth-user').value.trim();
+            const p = document.getElementById('auth-pass').value.trim();
+            if (!u || !p)
+                return showAuthError("Bilgileri eksiksiz girin.");
+
+            try {
+                const res = await apiFetch('/api/mira/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+
+                if (res.ok) {
+                    completeLogin(u);
+                } else {
+                    showAuthError(await res.text());
+                }
+            } catch (e) {
+                showAuthError("Bağlantı hatası.");
+            }
+        }
+
+        async function handleRegister() {
+            const u = document.getElementById('auth-user').value.trim();
+            const p = document.getElementById('auth-pass').value.trim();
+            if (!u || !p)
+                return showAuthError("Bilgileri eksiksiz girin.");
+
+            try {
+                const res = await apiFetch('/api/mira/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+
+                if (res.ok) {
+                    completeLogin(u);
+                } else {
+                    showAuthError(await res.text());
+                }
+            } catch (e) {
+                showAuthError("Bağlantı hatası.");
+            }
+        }
+
+        function completeLogin(username) {
+            localStorage.setItem('miraUser', username);
+            currentUser = username;
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('current-user-badge').style.display = 'flex';
+            document.getElementById('display-username').innerText = username;
+
+            // Uygulamayı başlat
+            updateMarkets();
+            loadTransactions();
+            loadGoals();
+            switchTab('terminal');
+        }
+
+        function logout() {
+            localStorage.removeItem('miraUser');
+            currentUser = null;
+            document.getElementById('auth-screen').style.display = 'flex';
+            document.getElementById('current-user-badge').style.display = 'none';
+
+            // Verileri ekrandan temizle
+            document.getElementById('tx-body').innerHTML = '';
+            document.getElementById('goals-container').innerHTML = '';
+            document.getElementById('auth-user').value = '';
+            document.getElementById('auth-pass').value = '';
+            showAuthError("");
+        }
+
+        function showAuthError(msg) {
+            document.getElementById('auth-error').innerText = msg;
+        }
+
+        // --- THEME LOGIC ---
+        function toggleTheme() {
+            const body = document.documentElement;
+            const themeBtn = document.getElementById('theme-btn');
+
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+                themeBtn.innerText = '☀️'; // Koyu temadayken güneş ikonu göster
+            } else {
+                body.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeBtn.innerText = '🌙'; // Açık temadayken ay ikonu göster
+            }
+
+            // Temaya göre chart yazı renklerini güncellemek için yeniden çiziyoruz
+            if (myChart)
+                refreshCharts();
+        }
+
+        // Uygulama açılışında temayı yükle
+        window.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('theme-btn');
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeBtn.innerText = '🌙';
+            } else {
+                themeBtn.innerText = '☀️';
+            }
+        });
+
+        // --- NAVIGATION LOGIC ---
+        function switchTab(id) {
+            document.querySelectorAll('.content').forEach(c => {
+                c.style.display = 'none';
+                c.classList.remove('active');
+            });
+
+            // 2. Tüm butonları pasif yap
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            // 3. Hedef sekmeyi göster
+            const target = document.getElementById(id);
+            if (target) {
+                target.style.display = 'block';
+                setTimeout(() => target.classList.add('active'), 10);
+            }
+
+            // 4. Tıklanan butonu aktif yap
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+
+            // 5. Verileri tazele
+            if (id === 'markets')
+                updateMarkets();
+            if (id === 'terminal')
+                refreshCharts();
+            if (id === 'transactions')
+                loadTransactions();
+            if (id === 'goals')
+                loadGoals();
+        }
+
+        // --- CHAT LOGIC ---
+        function toggleMiraChat() {
+            document.getElementById('mira-chat-window').classList.toggle('open');
+        }
+
+        document.getElementById('chat-input').addEventListener('keypress', async (e) => {
+            if (e.key === 'Enter') {
+                const text = e.target.value.trim();
+                if (!text)
+                    return;
+
+                const box = document.getElementById('chat-box');
+                box.innerHTML += `<div class="msg user">${text}</div>`;
+                e.target.value = '';
+
+                try {
+                    const res = await apiFetch('/api/mira/chat', { method: 'POST', body: text });
+                    const reply = await res.text();
+                    box.innerHTML += `<div class="msg mira">${reply}</div>`;
+                } catch (err) {
+                    // Backend yokken test etmek için fallback
+                    box.innerHTML += `<div class="msg mira">Sistem şu an çevrimdışı, ancak komutunu kaydettim.</div>`;
+                }
+
+                box.scrollTop = box.scrollHeight;
+
+                await loadTransactions();
+                await loadGoals();
+                refreshCharts();
+            }
+        });
+
+        // --- CHART & DATA LOGIC ---
+        function getChartTextColor() {
+            return getComputedStyle(document.documentElement).getPropertyValue('--text-main').trim() || '#fff';
+        }
+
+        async function refreshCharts() {
+            try {
+                const res = await apiFetch('/api/mira/data');
+                const data = await res.json();
+
+                // 1. Özetleri Güncelle
+                updateSummary(data);
+
+                // 2. Grafik Verilerini Filtrele
+                const txs = data.transactions || [];
+                const filtered = txs.filter(t => t.type.toUpperCase().replace('İ', 'I') === currentChartType.replace('İ', 'I'));
+
+                const summary = {};
+                filtered.forEach(t => {
+                    summary[t.category] = (summary[t.category] || 0) + parseFloat(t.amount);
+                });
+
+                const ctx = document.getElementById('distributionChart').getContext('2d');
+                if (distributionChart)
+                    distributionChart.destroy();
+
+                distributionChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: Object.keys(summary),
+                        datasets: [{
+                            data: Object.values(summary),
+                            backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: { cutout: '70%', plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }
+                });
+            } catch (e) {
+                console.error("Grafik hatası:", e);
+            }
+        }
+
+        function updateSummary(data) {
+            const txs = data.transactions || [];
+            let inc = 0, exp = 0;
+            txs.forEach(t => {
+                const amt = parseFloat(t.amount) || 0;
+                if (t.type.toUpperCase().replace('İ', 'I') === 'GELIR')
+                    inc += amt;
+                else
+                    exp += amt;
+            });
+
+            document.getElementById('income-sum').innerText = inc.toLocaleString('tr-TR') + ' ₺';
+            document.getElementById('expense-sum').innerText = exp.toLocaleString('tr-TR') + ' ₺';
+            const net = inc - exp;
+            const netEl = document.getElementById('net-balance');
+            netEl.innerText = net.toLocaleString('tr-TR') + ' ₺';
+            netEl.style.color = net >= 0 ? 'var(--accent)' : 'var(--danger)';
+        }
+
+        function renderCharts(txs) {
+            updateSummaryCards(txs);
+            const categories = {};
+
+            txs.filter(t => t.type === currentChartMode).forEach(t => {
+                categories[t.category] = (categories[t.category] || 0) + t.amount;
+            });
+
+            const canvas = document.getElementById('expenseChart');
+            if (!canvas)
+                return;
+
+            if (myChart)
+                myChart.destroy();
+
+            const labels = Object.keys(categories);
+            const colors = labels.map((_, i) => `hsla(${(i * 360 / Math.max(labels.length, 1))}, 70%, 55%, 0.8)`);
+
+            myChart = new Chart(canvas.getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: labels.length ? labels : ['Veri Yok'],
+                    datasets: [{
+                        data: labels.length ? Object.values(categories) : [1],
+                        backgroundColor: labels.length ? colors : ['#334155'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: getChartTextColor(),
+                                padding: 20,
+                                font: { family: 'Inter', size: 12 }
                             }
-                        } catch (e) {
-                            showAuthError("Bağlantı hatası.");
                         }
                     }
+                }
+            });
+        }
 
-                    async function handleRegister() {
-                        const u = document.getElementById('auth-user').value.trim();
-                        const p = document.getElementById('auth-pass').value.trim();
-                        if (!u || !p)
-                            return showAuthError("Bilgileri eksiksiz girin.");
+        function updateSummaryCards(txs) {
+            let income = 0, expense = 0;
+            txs.forEach(t => {
+                const amt = parseFloat(t.amount);
+                if (t.type === 'GELİR' || t.type === 'GELIR')
+                    income += amt;
+                else
+                    expense += amt;
+            });
 
-                        try {
-                            const res = await apiFetch('/api/mira/auth/register', {
-                                method: 'POST',
-                                headers: {'Content-Type': 'application/json'},
-                                body: JSON.stringify({username: u, password: p})
-                            });
+            document.getElementById('total-income').innerText = income.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺';
+            document.getElementById('total-expense').innerText = expense.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺';
 
-                            if (res.ok) {
-                                completeLogin(u);
-                            } else {
-                                showAuthError(await res.text());
-                            }
-                        } catch (e) {
-                            showAuthError("Bağlantı hatası.");
-                        }
-                    }
+            const net = income - expense;
+            const netEl = document.getElementById('net-balance');
+            netEl.innerText = net.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺';
 
-                    function completeLogin(username) {
-                        localStorage.setItem('miraUser', username);
-                        currentUser = username;
-                        document.getElementById('auth-screen').style.display = 'none';
-                        document.getElementById('current-user-badge').style.display = 'flex';
-                        document.getElementById('display-username').innerText = username;
+            // CSS Sınıfını güncelle
+            netEl.className = 'amount ' + (net >= 0 ? 'type-gelir' : 'type-gider');
+        }
 
-                        // Uygulamayı başlat
-                        updateMarkets();
-                        loadTransactions();
-                        loadGoals();
-                        switchTab('terminal');
-                    }
+        function updateChartType(mode) {
+            currentChartMode = mode;
+            document.getElementById('btn-gider').classList.toggle('active', mode === 'GIDER');
+            document.getElementById('btn-gider').classList.toggle('btn-sm', mode !== 'GIDER');
+            document.getElementById('btn-gelir').classList.toggle('active', mode === 'GELIR');
+            document.getElementById('btn-gelir').classList.toggle('btn-sm', mode !== 'GELIR');
+            refreshCharts();
+        }
 
-                    function logout() {
-                        localStorage.removeItem('miraUser');
-                        currentUser = null;
-                        document.getElementById('auth-screen').style.display = 'flex';
-                        document.getElementById('current-user-badge').style.display = 'none';
+        // --- MARKETS LOGIC ---
+        async function updateMarkets() {
+            try {
+                const res = await apiFetch('/api/mira/markets');
+                const data = await res.json();
+                const tbody = document.getElementById('market-body');
+                if (!tbody)
+                    return;
 
-                        // Verileri ekrandan temizle
-                        document.getElementById('tx-body').innerHTML = '';
-                        document.getElementById('goals-container').innerHTML = '';
-                        document.getElementById('auth-user').value = '';
-                        document.getElementById('auth-pass').value = '';
-                        showAuthError("");
-                    }
+                // İstediğimiz verilerin API'deki karşılıkları
+                const targets = [
+                    { key: "USD", label: "Amerikan Doları" },
+                    { key: "EUR", label: "Euro" },
+                    { key: "gram-altin", label: "Gram Altın" },
+                    { key: "ceyrek-altin", label: "Çeyrek Altın" },
+                    { key: "yarim-altin", label: "Yarım Altın" },
+                    { key: "tam-altin", label: "Tam Altın" }
+                ];
 
-                    function showAuthError(msg) {
-                        document.getElementById('auth-error').innerText = msg;
-                    }
+                tbody.innerHTML = '';
 
-                    // --- THEME LOGIC ---
-                    function toggleTheme() {
-                        const body = document.documentElement;
-                        const themeBtn = document.getElementById('theme-btn');
+                targets.forEach(item => {
+                    const marketData = data[item.key];
+                    if (marketData) {
+                        const change = marketData.Değişim || "%0.00";
+                        const isUp = change.includes('+') || parseFloat(change.replace('%', '')) > 0;
 
-                        if (body.getAttribute('data-theme') === 'light') {
-                            body.removeAttribute('data-theme');
-                            localStorage.setItem('theme', 'dark');
-                            themeBtn.innerText = '☀️'; // Koyu temadayken güneş ikonu göster
-                        } else {
-                            body.setAttribute('data-theme', 'light');
-                            localStorage.setItem('theme', 'light');
-                            themeBtn.innerText = '🌙'; // Açık temadayken ay ikonu göster
-                        }
-
-                        // Temaya göre chart yazı renklerini güncellemek için yeniden çiziyoruz
-                        if (myChart)
-                            refreshCharts();
-                    }
-
-                    // Uygulama açılışında temayı yükle
-                    window.addEventListener('DOMContentLoaded', () => {
-                        const themeBtn = document.getElementById('theme-btn');
-                        if (localStorage.getItem('theme') === 'light') {
-                            document.documentElement.setAttribute('data-theme', 'light');
-                            themeBtn.innerText = '🌙';
-                        } else {
-                            themeBtn.innerText = '☀️';
-                        }
-                    });
-
-                    // --- NAVIGATION LOGIC ---
-                    function switchTab(id) {
-                        document.querySelectorAll('.content').forEach(c => {
-                            c.style.display = 'none';
-                            c.classList.remove('active');
-                        });
-
-                        // 2. Tüm butonları pasif yap
-                        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-
-                        // 3. Hedef sekmeyi göster
-                        const target = document.getElementById(id);
-                        if (target) {
-                            target.style.display = 'block';
-                            setTimeout(() => target.classList.add('active'), 10);
-                        }
-
-                        // 4. Tıklanan butonu aktif yap
-                        if (event && event.currentTarget) {
-                            event.currentTarget.classList.add('active');
-                        }
-
-                        // 5. Verileri tazele
-                        if (id === 'markets')
-                            updateMarkets();
-                        if (id === 'terminal')
-                            refreshCharts();
-                        if (id === 'transactions')
-                            loadTransactions();
-                        if (id === 'goals')
-                            loadGoals();
-                    }
-
-                    // --- CHAT LOGIC ---
-                    function toggleMiraChat() {
-                        document.getElementById('mira-chat-window').classList.toggle('open');
-                    }
-
-                    document.getElementById('chat-input').addEventListener('keypress', async (e) => {
-                        if (e.key === 'Enter') {
-                            const text = e.target.value.trim();
-                            if (!text)
-                                return;
-
-                            const box = document.getElementById('chat-box');
-                            box.innerHTML += `<div class="msg user">${text}</div>`;
-                            e.target.value = '';
-
-                            try {
-                                const res = await apiFetch('/api/mira/chat', {method: 'POST', body: text});
-                                const reply = await res.text();
-                                box.innerHTML += `<div class="msg mira">${reply}</div>`;
-                            } catch (err) {
-                                // Backend yokken test etmek için fallback
-                                box.innerHTML += `<div class="msg mira">Sistem şu an çevrimdışı, ancak komutunu kaydettim.</div>`;
-                            }
-
-                            box.scrollTop = box.scrollHeight;
-
-                            await loadTransactions();
-                            await loadGoals();
-                            refreshCharts();
-                        }
-                    });
-
-                    // --- CHART & DATA LOGIC ---
-                    function getChartTextColor() {
-                        return getComputedStyle(document.documentElement).getPropertyValue('--text-main').trim() || '#fff';
-                    }
-
-                    async function refreshCharts() {
-                        try {
-                            const res = await apiFetch('/api/mira/data');
-                            const data = await res.json();
-
-                            // 1. Özetleri Güncelle
-                            updateSummary(data);
-
-                            // 2. Grafik Verilerini Filtrele
-                            const txs = data.transactions || [];
-                            const filtered = txs.filter(t => t.type.toUpperCase().replace('İ', 'I') === currentChartType.replace('İ', 'I'));
-
-                            const summary = {};
-                            filtered.forEach(t => {
-                                summary[t.category] = (summary[t.category] || 0) + parseFloat(t.amount);
-                            });
-
-                            const ctx = document.getElementById('distributionChart').getContext('2d');
-                            if (distributionChart)
-                                distributionChart.destroy();
-
-                            distributionChart = new Chart(ctx, {
-                                type: 'doughnut',
-                                data: {
-                                    labels: Object.keys(summary),
-                                    datasets: [{
-                                            data: Object.values(summary),
-                                            backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6'],
-                                            borderWidth: 0
-                                        }]
-                                },
-                                options: {cutout: '70%', plugins: {legend: {position: 'bottom', labels: {color: '#94a3b8'}}}}
-                            });
-                        } catch (e) {
-                            console.error("Grafik hatası:", e);
-                        }
-                    }
-
-                    function updateSummary(data) {
-                        const txs = data.transactions || [];
-                        let inc = 0, exp = 0;
-                        txs.forEach(t => {
-                            const amt = parseFloat(t.amount) || 0;
-                            if (t.type.toUpperCase().replace('İ', 'I') === 'GELIR')
-                                inc += amt;
-                            else
-                                exp += amt;
-                        });
-
-                        document.getElementById('income-sum').innerText = inc.toLocaleString('tr-TR') + ' ₺';
-                        document.getElementById('expense-sum').innerText = exp.toLocaleString('tr-TR') + ' ₺';
-                        const net = inc - exp;
-                        const netEl = document.getElementById('net-balance');
-                        netEl.innerText = net.toLocaleString('tr-TR') + ' ₺';
-                        netEl.style.color = net >= 0 ? 'var(--accent)' : 'var(--danger)';
-                    }
-
-                    function renderCharts(txs) {
-                        updateSummaryCards(txs);
-                        const categories = {};
-
-                        txs.filter(t => t.type === currentChartMode).forEach(t => {
-                            categories[t.category] = (categories[t.category] || 0) + t.amount;
-                        });
-
-                        const canvas = document.getElementById('expenseChart');
-                        if (!canvas)
-                            return;
-
-                        if (myChart)
-                            myChart.destroy();
-
-                        const labels = Object.keys(categories);
-                        const colors = labels.map((_, i) => `hsla(${(i * 360 / Math.max(labels.length, 1))}, 70%, 55%, 0.8)`);
-
-                        myChart = new Chart(canvas.getContext('2d'), {
-                            type: 'doughnut',
-                            data: {
-                                labels: labels.length ? labels : ['Veri Yok'],
-                                datasets: [{
-                                        data: labels.length ? Object.values(categories) : [1],
-                                        backgroundColor: labels.length ? colors : ['#334155'],
-                                        borderWidth: 0,
-                                        hoverOffset: 4
-                                    }]
-                            },
-                            options: {
-                                cutout: '70%',
-                                plugins: {
-                                    legend: {
-                                        position: 'bottom',
-                                        labels: {
-                                            color: getChartTextColor(),
-                                            padding: 20,
-                                            font: {family: 'Inter', size: 12}
-                                        }
-                                    }
-                                }
-                            }
-                        });
-                    }
-
-                    function updateSummaryCards(txs) {
-                        let income = 0, expense = 0;
-                        txs.forEach(t => {
-                            const amt = parseFloat(t.amount);
-                            if (t.type === 'GELİR' || t.type === 'GELIR')
-                                income += amt;
-                            else
-                                expense += amt;
-                        });
-
-                        document.getElementById('total-income').innerText = income.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + ' ₺';
-                        document.getElementById('total-expense').innerText = expense.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + ' ₺';
-
-                        const net = income - expense;
-                        const netEl = document.getElementById('net-balance');
-                        netEl.innerText = net.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + ' ₺';
-
-                        // CSS Sınıfını güncelle
-                        netEl.className = 'amount ' + (net >= 0 ? 'type-gelir' : 'type-gider');
-                    }
-
-                    function updateChartType(mode) {
-                        currentChartMode = mode;
-                        document.getElementById('btn-gider').classList.toggle('active', mode === 'GIDER');
-                        document.getElementById('btn-gider').classList.toggle('btn-sm', mode !== 'GIDER');
-                        document.getElementById('btn-gelir').classList.toggle('active', mode === 'GELIR');
-                        document.getElementById('btn-gelir').classList.toggle('btn-sm', mode !== 'GELIR');
-                        refreshCharts();
-                    }
-
-                    // --- MARKETS LOGIC ---
-                    async function updateMarkets() {
-                        try {
-                            const res = await apiFetch('/api/mira/markets');
-                            const data = await res.json();
-                            const tbody = document.getElementById('market-body');
-                            if (!tbody)
-                                return;
-
-                            // İstediğimiz verilerin API'deki karşılıkları
-                            const targets = [
-                                {key: "USD", label: "Amerikan Doları"},
-                                {key: "EUR", label: "Euro"},
-                                {key: "gram-altin", label: "Gram Altın"},
-                                {key: "ceyrek-altin", label: "Çeyrek Altın"},
-                                {key: "yarim-altin", label: "Yarım Altın"},
-                                {key: "tam-altin", label: "Tam Altın"}
-                            ];
-
-                            tbody.innerHTML = '';
-
-                            targets.forEach(item => {
-                                const marketData = data[item.key];
-                                if (marketData) {
-                                    const change = marketData.Değişim || "%0.00";
-                                    const isUp = change.includes('+') || parseFloat(change.replace('%', '')) > 0;
-
-                                    const row = `
+                        const row = `
                                     <tr>
                                         <td class="market-name">${item.label}</td>
                                         <td>${marketData.Alış || '-'} ₺</td>
@@ -1441,119 +1495,119 @@
                                         <td style="color: ${isUp ? '#10b981' : '#ef4444'}">${change}</td>
                                     </tr>
                                 `;
-                                    tbody.innerHTML += row;
-                                }
-                            });
-                        } catch (e) {
-                            console.error("Piyasa verisi güncellenemedi:", e);
-                        }
+                        tbody.innerHTML += row;
                     }
+                });
+            } catch (e) {
+                console.error("Piyasa verisi güncellenemedi:", e);
+            }
+        }
 
-                    // --- TRANSACTIONS LOGIC ---
-                    async function loadTransactions() {
-                        try {
-                            const res = await apiFetch('/api/mira/data');
-                            const data = await res.json();
-                            renderTransactionsTable(data.transactions || []);
-                        } catch (e) {
-                            // Mock Data
-                            renderTransactionsTable([
-                                {date: '2026-05-15', category: 'Market', type: 'GIDER', amount: 450},
-                                {date: '2026-05-14', category: 'Maaş', type: 'GELIR', amount: 25000}
-                            ]);
-                        }
+        // --- TRANSACTIONS LOGIC ---
+        async function loadTransactions() {
+            try {
+                const res = await apiFetch('/api/mira/data');
+                const data = await res.json();
+                renderTransactionsTable(data.transactions || []);
+            } catch (e) {
+                // Mock Data
+                renderTransactionsTable([
+                    { date: '2026-05-15', category: 'Market', type: 'GIDER', amount: 450 },
+                    { date: '2026-05-14', category: 'Maaş', type: 'GELIR', amount: 25000 }
+                ]);
+            }
+        }
+
+        function renderTransactionsTable(txs) {
+            // Filtreleme ve Sıralama mantığı aynen korundu
+            const filterValue = document.getElementById('date-filter').value;
+            const now = new Date();
+
+            if (filterValue !== 'all') {
+                txs = txs.filter(tx => {
+                    const txDate = new Date(tx.date.split(' ')[0]);
+                    if (filterValue === 'today')
+                        return txDate.toDateString() === now.toDateString();
+                    if (filterValue === 'month')
+                        return txDate.getMonth() === now.getMonth() && txDate.getFullYear() === now.getFullYear();
+                    if (filterValue === 'year')
+                        return txDate.getFullYear() === now.getFullYear();
+                    return true;
+                });
+            }
+
+            if (currentSort.direction !== 'default' && currentSort.column) {
+                txs.sort((a, b) => {
+                    let valA = a[currentSort.column];
+                    let valB = b[currentSort.column];
+                    if (currentSort.column === 'amount') {
+                        valA = parseFloat(valA);
+                        valB = parseFloat(valB);
                     }
+                    if (currentSort.direction === 'asc')
+                        return valA > valB ? 1 : -1;
+                    return valA < valB ? 1 : -1;
+                });
+            }
 
-                    function renderTransactionsTable(txs) {
-                        // Filtreleme ve Sıralama mantığı aynen korundu
-                        const filterValue = document.getElementById('date-filter').value;
-                        const now = new Date();
+            const tbody = document.getElementById('tx-body');
+            if (txs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 30px;">Kayıt bulunamadı.</td></tr>`;
+                return;
+            }
 
-                        if (filterValue !== 'all') {
-                            txs = txs.filter(tx => {
-                                const txDate = new Date(tx.date.split(' ')[0]);
-                                if (filterValue === 'today')
-                                    return txDate.toDateString() === now.toDateString();
-                                if (filterValue === 'month')
-                                    return txDate.getMonth() === now.getMonth() && txDate.getFullYear() === now.getFullYear();
-                                if (filterValue === 'year')
-                                    return txDate.getFullYear() === now.getFullYear();
-                                return true;
-                            });
-                        }
-
-                        if (currentSort.direction !== 'default' && currentSort.column) {
-                            txs.sort((a, b) => {
-                                let valA = a[currentSort.column];
-                                let valB = b[currentSort.column];
-                                if (currentSort.column === 'amount') {
-                                    valA = parseFloat(valA);
-                                    valB = parseFloat(valB);
-                                }
-                                if (currentSort.direction === 'asc')
-                                    return valA > valB ? 1 : -1;
-                                return valA < valB ? 1 : -1;
-                            });
-                        }
-
-                        const tbody = document.getElementById('tx-body');
-                        if (txs.length === 0) {
-                            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 30px;">Kayıt bulunamadı.</td></tr>`;
-                            return;
-                        }
-
-                        tbody.innerHTML = txs.map(tx => {
-                            const isGelir = tx.type.toUpperCase() === 'GELIR' || tx.type.toUpperCase() === 'GELİR';
-                            return `
+            tbody.innerHTML = txs.map(tx => {
+                const isGelir = tx.type.toUpperCase() === 'GELIR' || tx.type.toUpperCase() === 'GELİR';
+                return `
                             <tr>
                                 <td style="color: var(--text-muted);">${tx.date}</td>
                                 <td><span class="badge">${tx.category}</span></td>
                                 <td class="${isGelir ? 'type-gelir' : 'type-gider'}">${tx.type}</td>
                                 <td class="amt-cell ${isGelir ? 'type-gelir' : 'type-gider'}">
-                                    ${isGelir ? '+' : '-'}${parseFloat(tx.amount).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺
+                                    ${isGelir ? '+' : '-'}${parseFloat(tx.amount).toLocaleString('tr-TR', { minimumFractionDigits: 2 })} ₺
                                 </td>
                             </tr>`;
-                        }).join('');
-                    }
+            }).join('');
+        }
 
-                    function handleSort(column) {
-                        if (currentSort.column !== column) {
-                            currentSort.column = column;
-                            currentSort.direction = 'asc';
-                        } else {
-                            currentSort.direction = currentSort.direction === 'asc' ? 'desc' : (currentSort.direction === 'desc' ? 'default' : 'asc');
-                        }
-                        loadTransactions();
-                    }
+        function handleSort(column) {
+            if (currentSort.column !== column) {
+                currentSort.column = column;
+                currentSort.direction = 'asc';
+            } else {
+                currentSort.direction = currentSort.direction === 'asc' ? 'desc' : (currentSort.direction === 'desc' ? 'default' : 'asc');
+            }
+            loadTransactions();
+        }
 
-                    // --- GOALS LOGIC ---
-                    function openGoalModal() {
-                        const name = prompt("Hedefin nedir? (Örn: MacBook Pro)");
-                        if (!name)
-                            return;
-                        const price = prompt("Yaklaşık maliyeti nedir? (₺)");
-                        if (name && price && !isNaN(price)) {
-                            const msg = `Hedef ekle: ${name} fiyatı ${price} TL`;
-                            document.getElementById('chat-input').value = msg;
-                            document.getElementById('chat-input').dispatchEvent(new KeyboardEvent('keypress', {key: 'Enter'}));
-                            setTimeout(loadGoals, 1000);
-                        }
-                    }
+        // --- GOALS LOGIC ---
+        function openGoalModal() {
+            const name = prompt("Hedefin nedir? (Örn: MacBook Pro)");
+            if (!name)
+                return;
+            const price = prompt("Yaklaşık maliyeti nedir? (₺)");
+            if (name && price && !isNaN(price)) {
+                const msg = `Hedef ekle: ${name} fiyatı ${price} TL`;
+                document.getElementById('chat-input').value = msg;
+                document.getElementById('chat-input').dispatchEvent(new KeyboardEvent('keypress', { key: 'Enter' }));
+                setTimeout(loadGoals, 1000);
+            }
+        }
 
-                    async function loadGoals() {
-                        try {
-                            const res = await apiFetch('/api/mira/data');
-                            const data = await res.json();
-                            const container = document.getElementById('goals-container');
-                            if (!container)
-                                return;
+        async function loadGoals() {
+            try {
+                const res = await apiFetch('/api/mira/data');
+                const data = await res.json();
+                const container = document.getElementById('goals-container');
+                if (!container)
+                    return;
 
-                            container.innerHTML = '';
+                container.innerHTML = '';
 
-                            if (data.goals && data.goals.length > 0) {
-                                data.goals.forEach((g, index) => {
-                                    const goalName = g.name || g.goal_name || "İsimsiz Hedef";
-                                    const card = `
+                if (data.goals && data.goals.length > 0) {
+                    data.goals.forEach((g, index) => {
+                        const goalName = g.name || g.goal_name || "İsimsiz Hedef";
+                        const card = `
                                     <div class="goal-card">
                                         <button class="delete-goal-btn" onclick="confirmDeleteGoal(${index})">✕</button>
                                         <div style="font-weight:600; color:var(--text-muted);">${goalName}</div>
@@ -1563,39 +1617,39 @@
                                         </div>
                                     </div>
                                 `;
-                                    container.innerHTML += card;
-                                });
-                            } else {
-                                container.innerHTML = '<p style="grid-column:1/-1; text-align:center;">Henüz bir hedef eklenmemiş.</p>';
-                            }
-                        } catch (e) {
-                            console.error("Yükleme hatası:", e);
-                        }
-                    }
+                        container.innerHTML += card;
+                    });
+                } else {
+                    container.innerHTML = '<p style="grid-column:1/-1; text-align:center;">Henüz bir hedef eklenmemiş.</p>';
+                }
+            } catch (e) {
+                console.error("Yükleme hatası:", e);
+            }
+        }
 
-                    async function confirmDeleteGoal(index) {
-                        if (confirm("Bu hedefi silmek istediğine emin misin?")) {
-                            try {
-                                // apiFetch artık hata durumunda doğrudan catch bloğuna düşürecek
-                                await apiFetch(`/api/mira/goal/${index}`, {method: 'DELETE'});
+        async function confirmDeleteGoal(index) {
+            if (confirm("Bu hedefi silmek istediğine emin misin?")) {
+                try {
+                    // apiFetch artık hata durumunda doğrudan catch bloğuna düşürecek
+                    await apiFetch(`/api/mira/goal/${index}`, { method: 'DELETE' });
 
-                                // Buraya gelebildiyse işlem %100 başarılıdır
-                                loadGoals(); // Arayüzdeki listeyi yenile
-                            } catch (e) {
-                                // ARTIK KÖR DEĞİLİZ: Gerçek hata neyse ekranda o yazacak
-                                alert("Silme İşlemi Başarısız: " + e.message);
-                            }
-                        }
-                    }
+                    // Buraya gelebildiyse işlem %100 başarılıdır
+                    loadGoals(); // Arayüzdeki listeyi yenile
+                } catch (e) {
+                    // ARTIK KÖR DEĞİLİZ: Gerçek hata neyse ekranda o yazacak
+                    alert("Silme İşlemi Başarısız: " + e.message);
+                }
+            }
+        }
 
-                    function renderGoals(goals) {
-                        const list = document.getElementById('goal-list');
-                        if (goals.length === 0) {
-                            list.innerHTML = `<p style="color:var(--text-muted);">Henüz bir hedefin yok.</p>`;
-                            return;
-                        }
+        function renderGoals(goals) {
+            const list = document.getElementById('goal-list');
+            if (goals.length === 0) {
+                list.innerHTML = `<p style="color:var(--text-muted);">Henüz bir hedefin yok.</p>`;
+                return;
+            }
 
-                        list.innerHTML = goals.map((g, i) => `
+            list.innerHTML = goals.map((g, i) => `
                         <div class="card" style="border-top: 4px solid var(--accent); position: relative; display: flex; flex-direction: column; justify-content: space-between;">
                             <button onclick="deleteGoal(${i})" style="position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--danger); cursor: pointer; font-size: 1.2rem;">✕</button>
                             <div>
@@ -1608,169 +1662,195 @@
                             </div>
                         </div>
                         `).join('');
-                    }
+        }
 
-                    async function deleteGoal(index) {
-                        if (confirm("Hedefi silmek istediğine emin misin?")) {
-                            try {
-                                await fetch(`/api/mira/goal/${index}`, {method: 'DELETE'});
-                            } catch (e) {
-                                console.log('Mock Delete');
-                            }
-                            loadGoals();
-                        }
-                    }
+        async function deleteGoal(index) {
+            if (confirm("Hedefi silmek istediğine emin misin?")) {
+                try {
+                    await fetch(`/api/mira/goal/${index}`, { method: 'DELETE' });
+                } catch (e) {
+                    console.log('Mock Delete');
+                }
+                loadGoals();
+            }
+        }
 
-                    function toggleChartType() {
-                        currentChartType = (currentChartType === 'GELİR') ? 'GİDER' : 'GELİR';
-                        const btn = document.getElementById('chartToggleBtn');
-                        if (btn)
-                            btn.innerText = currentChartType + " DAĞILIMI";
-                        refreshCharts(); // Grafiği ve özetleri tazele
-                    }
+        function toggleChartType() {
+            currentChartType = (currentChartType === 'GELİR') ? 'GİDER' : 'GELİR';
+            const btn = document.getElementById('chartToggleBtn');
+            if (btn)
+                btn.innerText = currentChartType + " DAĞILIMI";
+            refreshCharts(); // Grafiği ve özetleri tazele
+        }
 
-                    function askMiraAboutGoal(goalName) {
-                        const chatWindow = document.getElementById('mira-chat-window');
-                        if (!chatWindow.classList.contains('open'))
-                            toggleMiraChat();
+        function askMiraAboutGoal(goalName) {
+            const chatWindow = document.getElementById('mira-chat-window');
+            if (!chatWindow.classList.contains('open'))
+                toggleMiraChat();
 
-                        const input = document.getElementById('chat-input');
-                        input.value = `${goalName} hedefim için ne yapabilirim? Harcamalarımı baz alarak açıklar mısın?`;
-                        input.dispatchEvent(new KeyboardEvent('keypress', {key: 'Enter'}));
-                    }
+            const input = document.getElementById('chat-input');
+            input.value = `${goalName} hedefim için ne yapabilirim? Harcamalarımı baz alarak açıklar mısın?`;
+            input.dispatchEvent(new KeyboardEvent('keypress', { key: 'Enter' }));
+        }
 
-                    // --- IMPORT / EXPORT ---
-                    async function exportData() {
-                        try {
-                            const res = await apiFetch('/api/mira/data');
-                            const data = await res.json();
-                            const blob = new Blob([JSON.stringify(data, null, 4)], {type: 'application/json'});
-                            const a = document.createElement('a');
-                            a.href = URL.createObjectURL(blob);
-                            a.download = `MIRA_${new Date().toISOString().split('T')[0]}.json`;
-                            document.body.appendChild(a);
-                            a.click();
-                            document.body.removeChild(a);
-                        } catch (e) {
-                            alert("Dışa aktarma başarısız.");
-                        }
-                    }
+        // --- IMPORT / EXPORT ---
+        async function exportData() {
+            try {
+                const res = await apiFetch('/api/mira/data');
+                const data = await res.json();
+                const blob = new Blob([JSON.stringify(data, null, 4)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `MIRA_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            } catch (e) {
+                alert("Dışa aktarma başarısız.");
+            }
+        }
 
-                    function importData(input) {
-                        const file = input.files[0];
-                        if (!file)
-                            return;
-                        const reader = new FileReader();
-                        reader.onload = (e) => {
-                            try {
-                                JSON.parse(e.target.result);
-                                alert("Veri başarıyla okundu!");
-                            } catch (err) {
-                                alert("Geçersiz dosya formatı!");
-                            }
-                        };
-                        reader.readAsText(file);
-                    }
+        function importData(input) {
+            const file = input.files[0];
+            if (!file) return;
 
-                    function toggleChat() {
-                        const panel = document.getElementById('chat-panel');
-                        const overlay = document.getElementById('chat-overlay');
-                        panel.classList.toggle('open');
-                        overlay.classList.toggle('active');
-                    }
+            const reader = new FileReader();
+            reader.onload = async function (e) {
+                try {
+                    const fileContent = e.target.result;
 
-                    function scrollToBottom() {
-                        const chatBox = document.getElementById('chat-box');
-                        if (chatBox) {
-                            // Yumuşak bir kaydırma efekti ile en alta iner
-                            chatBox.scrollTo({
-                                top: chatBox.scrollHeight,
-                                behavior: 'smooth'
-                            });
-                        }
-                    }
+                    // Dosyanın geçerli bir JSON olup olmadığını kontrol et
+                    JSON.parse(fileContent);
 
-                    async function sendMessage() {
-                        const input = document.getElementById('chat-input');
-                        const msg = input.value.trim();
-                        if (!msg)
-                            return;
+                    // Yazdığın apiFetch fonksiyonunu kullanarak backend'e POST isteği atıyoruz
+                    // Bu fonksiyon otomatik olarak 'Mira-User' Header'ını ekleyecektir.
+                    const res = await apiFetch('/api/mira/import', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: fileContent
+                    });
 
-                        // Kullanıcı mesajını ekle ve temizle
-                        addMessage(msg, 'user-msg');
-                        input.value = '';
+                    if (res.ok) {
+                        const textResult = await res.text();
+                        alert(textResult); // "Veriler başarıyla hesabınıza aktarıldı..." uyarısı
 
-                        // MIRA Yükleniyor durumunu oluştur
-                        const loadingId = 'loading-' + Date.now();
-                        addMessage('MIRA düşünüyor...', 'ai-msg', loadingId);
-
-                        // Kullanıcı mesajı ve yükleniyor yazısı sonrası anında aşağı kaydır
-                        scrollToBottom();
-
-                        try {
-                            const res = await fetch('/api/mira/chat', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'text/plain',
-                                    'Mira-User': currentUser // Oturum bilgisini de ekliyoruz
-                                },
-                                body: msg
-                            });
-                            const text = await res.text();
-
-                            // Yükleniyor mesajını sil ve gerçek cevabı yaz
-                            const loadingEl = document.getElementById(loadingId);
-                            if (loadingEl)
-                                loadingEl.remove();
-
-                            addMessage(text, 'ai-msg');
-
-                            // KRİTİK DÜZELTME: AI cevap verdikten sonra DOM'un tamamen 
-                            // işlenmesini garantiye almak için iki kademeli scroll tetikliyoruz
-                            scrollToBottom();
-                            setTimeout(scrollToBottom, 50);
-                            setTimeout(scrollToBottom, 150); // Uzun metinlerde render gecikmesini yakalamak için
-
-                            // Eğer veri değişmişse arkadaki tabloları sessizce güncelle
-                            loadTransactions();
-                            loadGoals();
-                        } catch (e) {
-                            const loadingEl = document.getElementById(loadingId);
-                            if (loadingEl) {
-                                loadingEl.innerText = "Hata oluştu. Yeniden bağlanmayı deneyin.";
-                            }
-                            setTimeout(scrollToBottom, 50);
-                        }
-                    }
-
-                    function addMessage(text, className, id = null) {
-                        const box = document.getElementById('chat-box');
-                        const div = document.createElement('div');
-                        div.className = `message ${className}`;
-                        if (id)
-                            div.id = id;
-                        div.innerText = text;
-                        box.appendChild(div);
-
-                        // Mesaj eklendikten çok kısa süre sonra kaydır (DOM render süresi için)
-                        setTimeout(scrollToBottom, 10);
-                    }
-
-
-                    // Başlangıç Yüklemeleri
-                    window.onload = () => {
-                        if (currentUser) {
-                            completeLogin(currentUser);
-                            loadTransactions();
-                        } else {
-                            document.getElementById('auth-screen').style.display = 'flex';
-                        }
-                        updateMarkets();
+                        // Ekrandaki verileri, tabloları ve grafikleri canlı olarak yenile
                         loadTransactions();
                         loadGoals();
-                        setInterval(updateMarkets, 60000); // 1 dakikada bir piyasaları güncelle
-                    };
+                        if (typeof refreshCharts === 'function') refreshCharts();
+                    }
+                } catch (err) {
+                    alert("Hata oluştu veya dosya formatı geçersiz: " + err.message);
+                } finally {
+                    // Aynı dosyayı tekrar seçebilmek için input'un içini sıfırla
+                    input.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
 
-                </script>
-                </body>
-                </html>
+        function toggleChat() {
+            const panel = document.getElementById('chat-panel');
+            const overlay = document.getElementById('chat-overlay');
+            panel.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        function scrollToBottom() {
+            const chatBox = document.getElementById('chat-box');
+            if (chatBox) {
+                // Yumuşak bir kaydırma efekti ile en alta iner
+                chatBox.scrollTo({
+                    top: chatBox.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg)
+                return;
+
+            // Kullanıcı mesajını ekle ve temizle
+            addMessage(msg, 'user-msg');
+            input.value = '';
+
+            // MIRA Yükleniyor durumunu oluştur
+            const loadingId = 'loading-' + Date.now();
+            addMessage('MIRA düşünüyor...', 'ai-msg', loadingId);
+
+            // Kullanıcı mesajı ve yükleniyor yazısı sonrası anında aşağı kaydır
+            scrollToBottom();
+
+            try {
+                const res = await fetch('/api/mira/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain',
+                        'Mira-User': currentUser // Oturum bilgisini de ekliyoruz
+                    },
+                    body: msg
+                });
+                const text = await res.text();
+
+                // Yükleniyor mesajını sil ve gerçek cevabı yaz
+                const loadingEl = document.getElementById(loadingId);
+                if (loadingEl)
+                    loadingEl.remove();
+
+                addMessage(text, 'ai-msg');
+
+                // KRİTİK DÜZELTME: AI cevap verdikten sonra DOM'un tamamen 
+                // işlenmesini garantiye almak için iki kademeli scroll tetikliyoruz
+                scrollToBottom();
+                setTimeout(scrollToBottom, 50);
+                setTimeout(scrollToBottom, 150); // Uzun metinlerde render gecikmesini yakalamak için
+
+                // Eğer veri değişmişse arkadaki tabloları sessizce güncelle
+                loadTransactions();
+                loadGoals();
+            } catch (e) {
+                const loadingEl = document.getElementById(loadingId);
+                if (loadingEl) {
+                    loadingEl.innerText = "Hata oluştu. Yeniden bağlanmayı deneyin.";
+                }
+                setTimeout(scrollToBottom, 50);
+            }
+        }
+
+        function addMessage(text, className, id = null) {
+            const box = document.getElementById('chat-box');
+            const div = document.createElement('div');
+            div.className = `message ${className}`;
+            if (id)
+                div.id = id;
+            div.innerText = text;
+            box.appendChild(div);
+
+            // Mesaj eklendikten çok kısa süre sonra kaydır (DOM render süresi için)
+            setTimeout(scrollToBottom, 10);
+        }
+
+
+        // Başlangıç Yüklemeleri
+        window.onload = () => {
+            if (currentUser) {
+                completeLogin(currentUser);
+                loadTransactions();
+            } else {
+                document.getElementById('auth-screen').style.display = 'flex';
+            }
+            updateMarkets();
+            loadTransactions();
+            loadGoals();
+            setInterval(updateMarkets, 60000); // 1 dakikada bir piyasaları güncelle
+        };
+
+    </script>
+</body>
+
+</html>
