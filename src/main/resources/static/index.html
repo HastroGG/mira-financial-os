@@ -1714,16 +1714,18 @@
             const file = input.files[0];
             if (!file) return;
 
+            // Kullanıcıya her ihtimale karşı bir uyarı gösterelim (UX kalitesi için)
+            if (!confirm("Dikkat! Bu işlem mevcut tüm harcama ve hedeflerinizi SİLECEK ve dosyadaki verileri yükleyecektir. Onaylıyor musunuz?")) {
+                input.value = '';
+                return;
+            }
+
             const reader = new FileReader();
             reader.onload = async function (e) {
                 try {
                     const fileContent = e.target.result;
+                    JSON.parse(fileContent); // JSON geçerlilik kontrolü
 
-                    // Dosyanın geçerli bir JSON olup olmadığını kontrol et
-                    JSON.parse(fileContent);
-
-                    // Yazdığın apiFetch fonksiyonunu kullanarak backend'e POST isteği atıyoruz
-                    // Bu fonksiyon otomatik olarak 'Mira-User' Header'ını ekleyecektir.
                     const res = await apiFetch('/api/mira/import', {
                         method: 'POST',
                         headers: {
@@ -1734,17 +1736,19 @@
 
                     if (res.ok) {
                         const textResult = await res.text();
-                        alert(textResult); // "Veriler başarıyla hesabınıza aktarıldı..." uyarısı
+                        alert(textResult);
 
-                        // Ekrandaki verileri, tabloları ve grafikleri canlı olarak yenile
+                        // 🌟 Ekrandaki tüm tabloları, verileri ve grafikleri sıfırdan çekerek tetikle
                         loadTransactions();
                         loadGoals();
-                        if (typeof refreshCharts === 'function') refreshCharts();
+
+                        // Eğer index.html içinde grafik yenileme fonksiyonların varsa çağır:
+                        if (typeof updateDashboard === 'function') updateDashboard();
+                        if (typeof updateCharts === 'function') updateCharts();
                     }
                 } catch (err) {
                     alert("Hata oluştu veya dosya formatı geçersiz: " + err.message);
                 } finally {
-                    // Aynı dosyayı tekrar seçebilmek için input'un içini sıfırla
                     input.value = '';
                 }
             };

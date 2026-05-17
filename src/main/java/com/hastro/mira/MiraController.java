@@ -360,40 +360,24 @@ public class MiraController {
             // 2. Mevcut ana veritabanını yükle (users.json)
             JSONObject allData = loadData();
 
-            // Kullanıcı veritabanında kayıtlı değilse alanlarını aç
+            // Kullanıcı veritabanında yoksa bile alanlarını aç
             if (!allData.has(username)) {
-                allData.put(username, new JSONObject()
-                        .put("password", "1234")
-                        .put("transactions", new JSONArray())
-                        .put("goals", new JSONArray()));
+                allData.put(username, new JSONObject().put("password", "1234"));
             }
 
             JSONObject userData = allData.getJSONObject(username);
 
-            // 3. Verileri sıfırlamak yerine mevcutların sonuna ekle (Append)
-            if (importedTransactions != null) {
-                JSONArray currentTx = userData.optJSONArray("transactions");
-                if (currentTx == null) currentTx = new JSONArray();
-                for (int i = 0; i < importedTransactions.length(); i++) {
-                    currentTx.put(importedTransactions.get(i));
-                }
-                userData.put("transactions", currentTx);
-            }
+            // 🌟 KRİTİK DEĞİŞİKLİK: Eski verileri döngüyle eklemek yerine, 
+            // gelen array'leri doğrudan eskisinin ÜZERİNE YAZIYORUZ. 
+            // Eğer dosyada transactions yoksa boş array koyarak eskiyi tamamen temizliyoruz.
+            userData.put("transactions", importedTransactions != null ? importedTransactions : new JSONArray());
+            userData.put("goals", importedGoals != null ? importedGoals : new JSONArray());
 
-            if (importedGoals != null) {
-                JSONArray currentGoals = userData.optJSONArray("goals");
-                if (currentGoals == null) currentGoals = new JSONArray();
-                for (int i = 0; i < importedGoals.length(); i++) {
-                    currentGoals.put(importedGoals.get(i));
-                }
-                userData.put("goals", currentGoals);
-            }
-
-            // 4. Değişiklikleri users.json dosyasına yaz
+            // 3. Değişiklikleri users.json dosyasına mühürle
             allData.put(username, userData);
             saveData(allData);
 
-            return ResponseEntity.ok("Veriler başarıyla hesabınıza aktarıldı ve kaydedildi.");
+            return ResponseEntity.ok("Eski veriler tamamen silindi ve yeni yedek başarıyla yüklendi!");
 
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body("İçe aktarma hatası: " + e.getMessage());
