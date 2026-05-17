@@ -1765,30 +1765,26 @@
 
         // --- SOHBET PANELİNİ AÇMA / KAPATMA FONKSİYONU (HATA KORUMALI) ---
         function toggleChat() {
-            const container = document.getElementById('chat-container');
-            const chatToggleBtn = document.getElementById('chat-toggle');
+            const chatPanel = document.getElementById('chat-panel');
+            const chatOverlay = document.getElementById('chat-overlay');
 
-            if (!container) return;
+            if (!chatPanel) return;
 
-            // Sınıfın var olup olmadığını kontrol ediyoruz
-            const isOpen = container.classList.contains('chat-visible');
+            // Paneli açıp kapatır (CSS'teki .open sınıfı paneli ekrana kaydırır)
+            const isOpen = chatPanel.classList.toggle('open');
 
-            if (!isOpen) {
-                // --- SOHBET PENCERESİNİ AÇ ---
-                container.classList.add('chat-visible');
-
-                if (chatToggleBtn) {
-                    chatToggleBtn.classList.add('icon-hidden');
+            // Eğer arka plan karartması varsa onu da aç/kapat
+            if (chatOverlay) {
+                if (isOpen) {
+                    chatOverlay.classList.add('active');
+                } else {
+                    chatOverlay.classList.remove('active');
                 }
+            }
 
+            // Panel açıldığında otomatik olarak en son mesaja (en alta) kaydır
+            if (isOpen) {
                 setTimeout(scrollToBottom, 50);
-            } else {
-                // --- SOHBET PENCERESİNİ KAPAT ---
-                container.classList.remove('chat-visible');
-
-                if (chatToggleBtn) {
-                    chatToggleBtn.classList.remove('icon-hidden');
-                }
             }
         }
 
