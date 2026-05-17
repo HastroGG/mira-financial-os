@@ -1756,11 +1756,23 @@
         }
 
         function toggleChat() {
-            const panel = document.getElementById('chat-panel');
-            const overlay = document.getElementById('chat-overlay');
-            panel.classList.toggle('open');
-            overlay.classList.toggle('active');
+    const container = document.getElementById('chat-container');
+    const chatToggleBtn = document.getElementById('chat-toggle'); // Senin kodundaki sohbet balonu butonu
+    
+    if (container.style.display === 'none' || !container.style.display) {
+        container.style.display = 'flex';
+        if (chatToggleBtn) {
+            chatToggleBtn.style.display = 'none';
         }
+        
+        setTimeout(scrollToBottom, 50);
+    } else {
+        container.style.display = 'none';
+        if (chatToggleBtn) {
+            chatToggleBtn.style.display = 'flex';
+        }
+    }
+}
 
         function scrollToBottom() {
             const chatBox = document.getElementById('chat-box');
