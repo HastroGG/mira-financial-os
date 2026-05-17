@@ -29,6 +29,9 @@ Uygulama, modern yazılım mühendisliği prensiplerine uygun olarak **Spring Bo
 * **Vanilla JavaScript (ES6+):** Harici kütüphane bağımlılığı olmadan temiz DOM manipülasyonu, `Fetch API` ve `FileReader` yönetimi.
 * **Chart.js:** Finansal analizi destekleyen interaktif grafik modülleri.
 
+### API Desteği
+* Truncgil.com (https://finans.truncgil.com/today.json) - Güncel Döviz Kurları
+
 ---
 
 ## 📁 Proje Dosya Yapısı
