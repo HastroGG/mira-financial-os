@@ -1755,25 +1755,31 @@
             reader.readAsText(file);
         }
 
+        // --- SOHBET PANELİNİ AÇMA / KAPATMA FONKSİYONU (HATA KORUMALI) ---
         function toggleChat() {
             const container = document.getElementById('chat-container');
             const chatToggleBtn = document.getElementById('chat-toggle');
 
+            // Eğer chat-container bulunamadıysa fonksiyonu hemen durdur, çökmesin
+            if (!container) return;
+
             // Eğer sohbet paneli gizliyse veya hiç stil atanmadıysa aç
             if (!container.style.display || container.style.display === 'none') {
-                container.style.display = 'flex'; // Paneli görünür yap
+                container.style.display = 'flex';
 
-                if (chatToggleBtn) {
-                    chatToggleBtn.style.display = 'none'; // 🌟 Sohbet ikonunu gizle
+                // 🌟 Güvenlik Kontrolü: chatToggleBtn varsa ve null değilse gizle
+                if (chatToggleBtn && chatToggleBtn.style) {
+                    chatToggleBtn.style.display = 'none';
                 }
 
-                setTimeout(scrollToBottom, 50); // Mesajları alta kaydır
+                setTimeout(scrollToBottom, 50);
             } else {
                 // Eğer sohbet paneli zaten açıksa kapat
-                container.style.display = 'none'; // Paneli gizle
+                container.style.display = 'none';
 
-                if (chatToggleBtn) {
-                    chatToggleBtn.style.display = 'flex'; // 🌟 Sohbet ikonunu geri getir
+                // 🌟 Güvenlik Kontrolü: chatToggleBtn varsa ve null değilse geri getir
+                if (chatToggleBtn && chatToggleBtn.style) {
+                    chatToggleBtn.style.display = 'flex';
                 }
             }
         }
