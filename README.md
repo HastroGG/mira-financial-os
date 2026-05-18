@@ -1,5 +1,5 @@
 # MIRA | Yapay Zeka Destekli Minimalist Finansal Asistan
-
+https://mirafinagent-production.up.railway.app/
 MIRA, kullanıcıların gelir, gider ve finansal hedeflerini minimalist bir arayüz üzerinden takip etmelerini sağlayan, arka planda Google Gemini LLM API entegrasyonu ile çalışan tam katmanlı (Full-Stack) bir kişisel finans yönetim uygulamasıdır. Kullanıcılar finansal durumlarını sadece grafiklerle değil, doğrudan doğal dil ile konuşarak (AI Chat) güncelleyebilir ve analiz edebilirler.
 
 ---
