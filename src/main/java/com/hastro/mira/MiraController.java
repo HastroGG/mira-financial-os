@@ -6,6 +6,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Map;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -23,17 +24,21 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/mira")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "*") 
 public class MiraController {
 
-    @Value("${gemini.api.key}")
+    @Value("${gemini.api.key}") // application.properties dosyasından Gemini API anahtarını çeken değişken
     private String myApiKey;
 
+    // Veritabanı olarak kullanılan JSON dosyasının yolu
     private static final java.nio.file.Path DATA_FILE = Paths.get("users.json");
 
-    // --- AUTHENTICATION (GİRİŞ / KAYIT) ---
+    // ==========================================
+    // 1. KİMLİK DOĞRULAMA (AUTH) İŞLEMLERİ
+    // ==========================================
+
     @PostMapping("/auth/register")
-    public ResponseEntity<?> register(@RequestBody java.util.Map<String, String> payload) {
+    public ResponseEntity<?> register(@RequestBody Map<String, String> payload) {
         String username = payload.get("username");
         String password = payload.get("password");
 
@@ -46,9 +51,9 @@ public class MiraController {
             return ResponseEntity.badRequest().body("Bu kullanıcı adı zaten alınmış.");
         }
 
-        // Yeni kullanıcı için sıfırdan cüzdan oluştur
+        // Yeni kullanıcı için sıfırdan veritabanı "odası" (cüzdan) oluşturuluyor
         JSONObject newUser = new JSONObject()
-                .put("password", password) // Not: Şimdilik düz metin tutuyoruz, ileride şifreleyeceğiz
+                .put("password", password)
                 .put("transactions", new JSONArray())
                 .put("goals", new JSONArray());
 
@@ -58,7 +63,7 @@ public class MiraController {
     }
 
     @PostMapping("/auth/login")
-    public ResponseEntity<?> login(@RequestBody java.util.Map<String, String> payload) {
+    public ResponseEntity<?> login(@RequestBody Map<String, String> payload) {
         String username = payload.get("username");
         String password = payload.get("password");
 
@@ -75,81 +80,45 @@ public class MiraController {
         return ResponseEntity.ok("Giriş başarılı.");
     }
 
-    // --- YARDIMCI METOT: KULLANICIYI GETİR ---
-    // Eğer Header'da kullanıcı adı yoksa işlemi reddet
-    private JSONObject getUserData(String username, JSONObject allData) {
-        if (username == null || username.trim().isEmpty() || !allData.has(username)) {
-            return null;
-        }
-        return allData.getJSONObject(username);
-    }
+    // ==========================================
+    // 2. DIŞ API ENTEGRASYONLARI (PİYASA)
+    // ==========================================
 
-    // --- PİYASA VERİLERİ ---
     @GetMapping("/markets")
     public ResponseEntity<?> getMarkets() {
         try {
             HttpClient client = HttpClient.newHttpClient();
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create("https://finans.truncgil.com/today.json")).GET().build();
+                    .uri(URI.create("https://finans.truncgil.com/today.json"))
+                    .GET()
+                    .build();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            
             return ResponseEntity.ok().body(response.body());
         } catch (Exception e) {
-            return ResponseEntity.status(500).body("{\"error\": \"Veri alınamadı\"}");
+            return ResponseEntity.status(500).body("{\"error\": \"Piyasa verileri alınamadı\"}");
         }
     }
 
-    // --- HEDEF SİLME ---
-    @DeleteMapping("/goal/{index}")
-    public ResponseEntity<?> deleteGoal(@RequestHeader(value = "Mira-User", required = false) String username, @PathVariable int index) {
-        try {
-            // 1. Oturum kontrolü
-            if (username == null || username.trim().isEmpty()) {
-                return ResponseEntity.status(401).body("Oturum bilgisi sunucuya ulaşmadı. Lütfen tekrar giriş yapın.");
-            }
+    // ==========================================
+    // 3. YAPAY ZEKA (GEMINI) SOHBET VE İŞLEM MOTORU
+    // ==========================================
 
-            JSONObject allData = loadData();
-            JSONObject userData = getUserData(username, allData);
-            if (userData == null) {
-                return ResponseEntity.status(401).body("Geçersiz veya bulunamayan kullanıcı oturumu.");
-            }
-
-            // 2. Hedef listesi var mı kontrolü
-            if (!userData.has("goals")) {
-                return ResponseEntity.badRequest().body("Silinecek herhangi bir hedef bulunamadı.");
-            }
-
-            JSONArray goals = userData.getJSONArray("goals");
-
-            // 3. Index sınır kontrolü
-            if (index >= 0 && index < goals.length()) {
-                goals.remove(index);
-                saveData(allData);
-                return ResponseEntity.ok().body("Hedef başarıyla silindi.");
-            }
-
-            return ResponseEntity.badRequest().body("Geçersiz hedef sırası. Liste güncellenmiş olabilir.");
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Sunucu hatası: " + e.getMessage());
-        }
-    }
-
-    // --- MIRA CHAT (YAPAY ZEKA) ---
     @PostMapping("/chat")
     public ResponseEntity<?> chat(
             @RequestHeader(value = "Mira-User", required = false) String username,
             @RequestBody String userMessage) {
         try {
-            // Eğer frontend bir şekilde username göndermezse sistem çökmesin diye "TestUser" atıyoruz
             if (username == null || username.trim().isEmpty()) {
                 username = "TestUser";
             }
 
             JSONObject allData = loadData();
 
-            // Kullanıcı adı veritabanında yoksa bile hata verme, anında otomatik oluştur!
+            // Kullanıcı veritabanında yoksa anında yeni profil oluşturan kısım
             if (!allData.has(username)) {
                 JSONObject newUser = new JSONObject()
-                        .put("password", "1234") // Geçici bir şifre
+                        .put("password", "1234")
                         .put("transactions", new JSONArray())
                         .put("goals", new JSONArray());
                 allData.put(username, newUser);
@@ -157,25 +126,30 @@ public class MiraController {
             }
 
             JSONObject userData = allData.getJSONObject(username);
+            
+            //LLM modeline kullanıcının hassas verilerini göndermeyi engelleyen kısım
             JSONObject sanitizedUserData = new JSONObject(userData.toString());
             sanitizedUserData.remove("password"); 
             sanitizedUserData.remove("apiKey");   
             sanitizedUserData.remove("myApiKey");
             
+            // Gemini için sistem yönergesi (prompt)
             String systemPrompt = "Sen MIRA, minimalist bir finansal asistansın.\n"
                     + "1. GIDER/GELIR: ACTION_JSON:[{\"amount\": MIKTAR, \"category\": \"KATEGORI\", \"type\": \"GIDER veya GELIR\"}]\n"
                     + "2. HEDEF EKLE/GÜNCELLE: GOAL_JSON:[{\"name\": \"HEDEF_ADI\", \"amount\": MIKTAR}]\n"
                     + "3. HEDEF SİL: DELETE_GOAL_JSON:[{\"name\": \"HEDEF_ADI\"}]\n"
-                    + "Kullanıcı Verisi: " + userData.toString();
+                    + "Kullanıcı Verisi: " + sanitizedUserData.toString();
 
             JSONObject body = new JSONObject().put("contents", new JSONArray().put(new JSONObject()
                     .put("parts", new JSONArray().put(new JSONObject().put("text", systemPrompt + "\nKullanıcı: " + userMessage)))));
 
+            // Gemini API'ye istek at
             HttpClient client = HttpClient.newHttpClient();
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=" + myApiKey.trim()))
                     .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(body.toString())).build();
+                    .POST(HttpRequest.BodyPublishers.ofString(body.toString()))
+                    .build();
 
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             JSONObject resJson = new JSONObject(response.body());
@@ -184,12 +158,15 @@ public class MiraController {
                 return ResponseEntity.ok("MIRA şu an cevap veremiyor.");
             }
 
-            String aiResponse = resJson.getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text");
+            // LLM'in verdiği yanıtı ayrıştırma 
+            String aiResponse = resJson.getJSONArray("candidates").getJSONObject(0)
+                    .getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text");
+            
             String cleanResponse = aiResponse;
             boolean dataChanged = false;
             JSONArray currentGoals = userData.getJSONArray("goals");
 
-            // --- 1. HEDEF SİLME AKSİYONU ---
+            // --- AKSİYON 1: HEDEF SİLME ---
             if (aiResponse.contains("DELETE_GOAL_JSON:")) {
                 String jsonPart = extractJsonArray(aiResponse, "DELETE_GOAL_JSON:");
                 if (jsonPart != null) {
@@ -206,13 +183,14 @@ public class MiraController {
                 }
             }
 
-            // --- 2. HEDEF EKLEME / GÜNCELLEME AKSİYONU ---
+            // --- AKSİYON 2: HEDEF EKLEME / GÜNCELLEME ---
             if (aiResponse.contains("GOAL_JSON:")) {
                 String jsonPart = extractJsonArray(aiResponse, "GOAL_JSON:");
                 if (jsonPart != null) {
                     JSONArray incomingGoals = new JSONArray(jsonPart);
                     for (int i = 0; i < incomingGoals.length(); i++) {
                         JSONObject newGoal = incomingGoals.getJSONObject(i);
+                        // Fiyat 'price' olarak geldiyse 'amount'a çevir
                         if (!newGoal.has("amount") && newGoal.has("price")) {
                             newGoal.put("amount", newGoal.get("price"));
                         }
@@ -228,7 +206,6 @@ public class MiraController {
                                 break;
                             }
                         }
-
                         if (!exists) {
                             currentGoals.put(newGoal);
                         }
@@ -237,7 +214,7 @@ public class MiraController {
                 }
             }
 
-            // --- 3. HARCAMA AKSİYONU ---
+            // --- AKSİYON 3: YENİ HARCAMA/GELİR EKLEME ---
             if (aiResponse.contains("ACTION_JSON:")) {
                 String jsonPart = extractJsonArray(aiResponse, "ACTION_JSON:");
                 if (jsonPart != null) {
@@ -267,21 +244,123 @@ public class MiraController {
         }
     }
 
-    private String extractJsonArray(String text, String tag) {
+    // ===================================
+    // 4. TEMEL İŞLEMLER (SİL, ÇEK, YÜKLE)
+    // ===================================
+
+    @DeleteMapping("/goal/{index}")
+    public ResponseEntity<?> deleteGoal(@RequestHeader(value = "Mira-User", required = false) String username, @PathVariable int index) {
         try {
-            int tagIndex = text.indexOf(tag);
-            if (tagIndex == -1) {
-                return null;
+            if (username == null || username.trim().isEmpty()) {
+                return ResponseEntity.status(401).body("Oturum bilgisi bulunamadı.");
             }
-            String rest = text.substring(tagIndex + tag.length()).trim();
-            int start = rest.indexOf("[");
-            int end = rest.indexOf("]");
-            if (start != -1 && end != -1) {
-                return rest.substring(start, end + 1);
+
+            JSONObject allData = loadData();
+            JSONObject userData = getUserData(username, allData);
+            
+            if (userData == null || !userData.has("goals")) {
+                return ResponseEntity.badRequest().body("Geçersiz işlem veya hedef bulunamadı.");
             }
+
+            JSONArray goals = userData.getJSONArray("goals");
+            if (index >= 0 && index < goals.length()) {
+                goals.remove(index);
+                saveData(allData);
+                return ResponseEntity.ok().body("Hedef başarıyla silindi.");
+            }
+
+            return ResponseEntity.badRequest().body("Geçersiz hedef sırası.");
         } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("Sunucu hatası: " + e.getMessage());
         }
-        return null;
+    }
+
+    @GetMapping("/data")
+    public ResponseEntity<?> getData(@RequestHeader(value = "Mira-User", required = false) String username) {
+        try {
+            if (username == null || username.trim().isEmpty()) username = "TestUser";
+
+            JSONObject all = loadData();
+            if (!all.has(username)) {
+                JSONObject newUser = new JSONObject()
+                        .put("password", "1234")
+                        .put("transactions", new JSONArray())
+                        .put("goals", new JSONArray());
+                all.put(username, newUser);
+                saveData(all);
+            }
+
+            // Hassas veriler filtrelenerek frontend'e yollanıyor
+            JSONObject sanitizedUser = new JSONObject(all.getJSONObject(username).toString());
+            sanitizedUser.remove("password");
+
+            return ResponseEntity.ok(sanitizedUser.toString());
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("Veri işlenirken hata oluştu.");
+        }
+    }
+
+    @PostMapping("/import")
+    public ResponseEntity<?> importData(
+            @RequestHeader(value = "Mira-User", required = false) String username,
+            @RequestBody String importedJsonRaw) {
+        try {
+            if (username == null || username.trim().isEmpty()) {
+                return ResponseEntity.status(401).body("Oturum bilgisi bulunamadı.");
+            }
+
+            JSONObject importedData = new JSONObject(importedJsonRaw);
+            JSONArray importedTransactions = importedData.optJSONArray("transactions");
+            JSONArray importedGoals = importedData.optJSONArray("goals");
+
+            if (importedTransactions == null && importedGoals == null) {
+                return ResponseEntity.badRequest().body("Geçersiz dosya formatı.");
+            }
+
+            JSONObject allData = loadData();
+            if (!allData.has(username)) {
+                allData.put(username, new JSONObject().put("password", "1234"));
+            }
+
+            JSONObject userData = allData.getJSONObject(username);
+            
+            // Eski verilerin üzerine direkt yeni veriyi yazıyoruz
+            userData.put("transactions", importedTransactions != null ? importedTransactions : new JSONArray());
+            userData.put("goals", importedGoals != null ? importedGoals : new JSONArray());
+
+            allData.put(username, userData);
+            saveData(allData);
+
+            return ResponseEntity.ok("Eski veriler silindi ve yedek başarıyla yüklendi!");
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("İçe aktarma hatası: " + e.getMessage());
+        }
+    }
+
+    // =====================
+    // 5. YARDIMCI METOTLAR 
+    // =====================
+
+    private JSONObject getUserData(String username, JSONObject allData) {
+        if (username == null || username.trim().isEmpty() || !allData.has(username)) return null;
+        return allData.getJSONObject(username);
+    }
+
+    private JSONObject loadData() {
+        try {
+            if (!Files.exists(DATA_FILE)) return new JSONObject();
+            return new JSONObject(Files.readString(DATA_FILE));
+        } catch (Exception e) {
+            return new JSONObject();
+        }
+    }
+
+    private void saveData(JSONObject data) {
+        try {
+            Files.writeString(DATA_FILE, data.toString(4));
+        } catch (Exception e) {
+            // Loglama eklenebilir
+        }
     }
 
     private void saveSingleTx(JSONArray transactions, JSONObject action) {
@@ -293,98 +372,20 @@ public class MiraController {
         transactions.put(newTx);
     }
 
-    // --- VERİ ÇEKME ---
-    // --- VERİ ÇEKME (ŞİFREDEN ARINDIRILMIŞ) ---
-    @GetMapping("/data")
-    public ResponseEntity<?> getData(@RequestHeader(value = "Mira-User", required = false) String username) {
+    private String extractJsonArray(String text, String tag) {
         try {
-            // Username yoksa veya boşsa engelleme, direkt TestUser yap geç!
-            if (username == null || username.trim().isEmpty()) {
-                username = "TestUser";
+            int tagIndex = text.indexOf(tag);
+            if (tagIndex == -1) return null;
+            
+            String rest = text.substring(tagIndex + tag.length()).trim();
+            int start = rest.indexOf("[");
+            int end = rest.indexOf("]");
+            
+            if (start != -1 && end != -1) {
+                return rest.substring(start, end + 1);
             }
-
-            JSONObject all = loadData();
-
-            // Eğer kullanıcı veritabanında hiç yoksa boş veri yapısı dön, çökmesin
-            if (!all.has(username)) {
-                JSONObject newUser = new JSONObject()
-                        .put("password", "1234")
-                        .put("transactions", new JSONArray())
-                        .put("goals", new JSONArray());
-                all.put(username, newUser);
-                saveData(all);
-            }
-
-            JSONObject user = all.getJSONObject(username);
-            JSONObject sanitizedUser = new JSONObject(user.toString());
-            sanitizedUser.remove("password");
-
-            return ResponseEntity.ok(sanitizedUser.toString());
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Veri işlenirken hata oluştu: " + e.getMessage());
-        }
-    }
-
-    private JSONObject loadData() {
-        try {
-            if (!Files.exists(DATA_FILE)) {
-                return new JSONObject();
-            }
-            return new JSONObject(Files.readString(DATA_FILE));
-        } catch (Exception e) {
-            return new JSONObject();
-        }
-    }
-
-    private void saveData(JSONObject data) {
-        try {
-            Files.writeString(DATA_FILE, data.toString(4));
         } catch (Exception e) {
         }
-    }
-
-    @PostMapping("/import")
-    public ResponseEntity<?> importData(
-            @RequestHeader(value = "Mira-User", required = false) String username,
-            @RequestBody String importedJsonRaw) {
-        try {
-            if (username == null || username.trim().isEmpty()) {
-                return ResponseEntity.status(401).body("Oturum bilgisi bulunamadı. Lütfen giriş yapın.");
-            }
-
-            // 1. Dışarıdan yüklenen yedek dosyasını parse et
-            JSONObject importedData = new JSONObject(importedJsonRaw);
-            JSONArray importedTransactions = importedData.optJSONArray("transactions");
-            JSONArray importedGoals = importedData.optJSONArray("goals");
-
-            if (importedTransactions == null && importedGoals == null) {
-                return ResponseEntity.badRequest().body("Geçersiz dosya formatı. Gerekli alanlar bulunamadı.");
-            }
-
-            // 2. Mevcut ana veritabanını yükle (users.json)
-            JSONObject allData = loadData();
-
-            // Kullanıcı veritabanında yoksa bile alanlarını aç
-            if (!allData.has(username)) {
-                allData.put(username, new JSONObject().put("password", "1234"));
-            }
-
-            JSONObject userData = allData.getJSONObject(username);
-
-            // 🌟 KRİTİK DEĞİŞİKLİK: Eski verileri döngüyle eklemek yerine, 
-            // gelen array'leri doğrudan eskisinin ÜZERİNE YAZIYORUZ. 
-            // Eğer dosyada transactions yoksa boş array koyarak eskiyi tamamen temizliyoruz.
-            userData.put("transactions", importedTransactions != null ? importedTransactions : new JSONArray());
-            userData.put("goals", importedGoals != null ? importedGoals : new JSONArray());
-
-            // 3. Değişiklikleri users.json dosyasına mühürle
-            allData.put(username, userData);
-            saveData(allData);
-
-            return ResponseEntity.ok("Eski veriler tamamen silindi ve yeni yedek başarıyla yüklendi!");
-
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("İçe aktarma hatası: " + e.getMessage());
-        }
+        return null;
     }
 }
